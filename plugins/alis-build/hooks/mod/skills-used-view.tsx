@@ -52,7 +52,7 @@ export function renderSkillAsk(kit: SkillKit, surface: RenderSurface, skill: Use
   const terminal = surface === 'terminal'
   const plain = terminal || undefined
   return (
-    <Box key="alis-skill-ask" flexDirection="column" minWidth={0}>
+    <Box key="alis-skill-ask" flexDirection="column" minWidth={0} paddingY="xs" rowGap="xs">
       <Box flexDirection="row" alignItems="center">
         <Box width={slotCells(surface)} flexShrink={0}>
           {mark(kit, surface)}
@@ -62,14 +62,14 @@ export function renderSkillAsk(kit: SkillKit, surface: RenderSurface, skill: Use
         </Box>
       </Box>
       {skill.sending ? null : (
-        <Box flexDirection="column">
-          <Box flexDirection="row" flexWrap="wrap" columnGap={1}>
-            <Button key={`alis-skill-up:${skill.id}`} label="Helped" hotkey="y" plain={plain} variant="primary" onPress={() => actions.rate('up')} />
-            <Button key={`alis-skill-down:${skill.id}`} label="Didn't help" hotkey="n" plain={plain} onPress={() => actions.rate('down')} />
-            <Button key={`alis-skill-more:${skill.id}`} label="Say more" hotkey="m" plain={plain} onPress={actions.sayMore} />
-            <Button key={`alis-skill-later:${skill.id}`} label="Not now" hotkey="x" plain={plain} dimColor role="dismiss" onPress={actions.dismiss} />
+        <Box flexDirection="column" marginLeft={slotCells(surface)}>
+          <Box flexDirection="row" flexWrap="wrap" columnGap={1} rowGap="sm">
+            <Button key={`alis-skill-up:${skill.id}`} label="Helped" hotkey={terminal ? 'y' : undefined} plain={plain} variant="primary" onPress={() => actions.rate('up')} />
+            <Button key={`alis-skill-down:${skill.id}`} label="Didn't help" hotkey={terminal ? 'n' : undefined} plain={plain} onPress={() => actions.rate('down')} />
+            <Button key={`alis-skill-more:${skill.id}`} label="Say more" hotkey={terminal ? 'm' : undefined} plain={plain} onPress={actions.sayMore} />
+            <Button key={`alis-skill-later:${skill.id}`} label="Not now" hotkey={terminal ? 'x' : undefined} plain={plain} dimColor role="dismiss" onPress={actions.dismiss} />
           </Box>
-          <Text color={KEY.quiet}>{terminal ? 'Ctrl+X then Tab to focus the shortcuts.' : 'Tab to a rating button, then press its letter.'}</Text>
+          {terminal ? <Text color={KEY.quiet}>Ctrl+X then Tab to focus the shortcuts.</Text> : null}
         </Box>
       )}
       {sub ? under(kit, surface, sub, skill.failed ? KEY.warning : KEY.quiet) : null}

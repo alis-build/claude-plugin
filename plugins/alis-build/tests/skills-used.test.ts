@@ -1,6 +1,7 @@
 import { describe, expect, test, tier } from 'claude-code/testing'
 
 import { runAlisCommand } from '../hooks/mod/alis-command'
+import { slotCells } from '../hooks/mod/ops-render'
 import { dismissRating, noteSkill, RATED_KEY, rateSkill, resetSkills, restoreSkills, SEND_SESSION, sendSkillFeedback, skillActions, skillForCall, skillLoadOf, skillModeOf, skillsAmong, skillsTurnDone, skillToRate, usedSkills } from '../hooks/mod/skills-used'
 import { renderSkillAsk, renderSkillRow, skillSubOf } from '../hooks/mod/skills-used-view'
 import { resetStatus } from '../hooks/mod/status'
@@ -134,7 +135,7 @@ describe('skills-used', () => {
   })
 
   for (const surface of ['terminal', 'desktop'] as const) {
-    test(`the narrow rating band wraps the four working shortcuts below a long name on the ${surface}`, async ($, on) => {
+    test(`the narrow rating band aligns and wraps its four actions on the ${surface}`, async ($, on) => {
       const skill = { id: 'block-audit', name: 'Block Audit for a service with a very long display name', at: 0, calls: [], turnDone: true, canRate: true }
       const pressed: string[] = []
       const actions = {
@@ -147,20 +148,25 @@ describe('skills-used', () => {
         plugin: 'test', component: 'AbovePrompt', surface, viewport: { columns: 24, rows: 30 },
         props: { hasSurvey: false, isCollapsed: false, isWorking: false, bodyColumns: 24, maxRows: 8, scroll: { offset: 0, bodyRows: 8 }, view: {} },
       })
+      const indent = slotCells(surface)
+      const buttons = { props: { flexWrap: 'wrap', rowGap: 'sm' }, children: Array(4).fill({ type: 'Button' }) }
       expect(await ui.drawn()).toMatchObject({
-        props: { flexDirection: 'column' },
+        props: { flexDirection: 'column', paddingY: 'xs', rowGap: 'xs' },
         children: [
-          { type: 'Box' },
-          { children: [{ props: { flexWrap: 'wrap' }, children: Array(4).fill({ type: 'Button' }) }, { type: 'Text' }] },
+          { props: { flexDirection: 'row', alignItems: 'center' }, children: [{ props: { width: indent } }, { type: 'Box' }] },
+          { props: { marginLeft: indent }, children: surface === 'terminal' ? [buttons, { type: 'Text' }] : [buttons] },
         ],
       })
       for (const [action, letter] of [['up', 'y'], ['down', 'n'], ['more', 'm'], ['later', 'x']]) {
         const key = `alis-skill-${action}:${skill.id}`
-        expect(await ui.find({ key })).toMatchObject({ type: 'Button', props: { hotkey: letter } })
+        const button = await ui.find({ key })
+        expect(button?.type).toBe('Button')
+        expect(button?.props.hotkey).toBe(surface === 'terminal' ? letter : undefined)
         await ui.press({ key })
       }
       expect(pressed).toEqual(['up', 'down', 'more', 'later'])
-      expect(await ui.find({ type: 'Text', text: surface === 'terminal' ? /Ctrl\+X then Tab/ : /Tab to a rating button/ })).toBeDefined()
+      const hint = await ui.find({ type: 'Text', text: /Tab/ })
+      expect(hint?.text).toBe(surface === 'terminal' ? 'Ctrl+X then Tab to focus the shortcuts.' : undefined)
       await ui.unmount()
     })
 
