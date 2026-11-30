@@ -4,6 +4,14 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.48.3](https://github.com/alis-build/claude-plugin/compare/v0.48.2...v0.48.3) (2026-11-30)
+
+### Fixes
+
+#### Align skill rating buttons and hide inactive desktop shortcuts ([ad9c963](https://github.com/alis-build/claude-plugin/commit/ad9c963b7e7d183bb4d3707ba8e7520b9bda3356))
+
+In Claude Desktop, the mark sits beside the question with space above it. All four rating buttons wrap in line with the question and can be clicked. The terminal shows the shortcut letters and how to focus the band.
+
 ## [0.48.2](https://github.com/alis-build/claude-plugin/compare/v0.48.1...v0.48.2) (2026-11-26)
 
 ### Fixes
