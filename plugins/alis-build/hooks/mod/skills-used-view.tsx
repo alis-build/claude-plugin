@@ -53,16 +53,16 @@ export function renderSkillAsk(kit: SkillKit, surface: RenderSurface, skill: Use
   const plain = terminal || undefined
   return (
     <Box key="alis-skill-ask" flexDirection="column" minWidth={0} paddingY="xs" rowGap="xs">
-      <Box flexDirection="row" alignItems="center">
+      <Box flexDirection="row" alignItems="flex-start">
         <Box width={slotCells(surface)} flexShrink={0}>
           {mark(kit, surface)}
         </Box>
         <Box minWidth={0} flexShrink={1}>
-          <Text wrap="truncate-end">{`How was the skill ${skill.name}?`}</Text>
+          <Text wrap="wrap">{`How was the skill ${skill.name}?`}</Text>
         </Box>
       </Box>
       {skill.sending ? null : (
-        <Box flexDirection="column" marginLeft={slotCells(surface)}>
+        <Box flexDirection="column" marginLeft={slotCells(surface)} marginTop="md">
           <Box flexDirection="row" flexWrap="wrap" columnGap={1} rowGap="sm">
             <Button key={`alis-skill-up:${skill.id}`} label="Helped" hotkey={terminal ? 'y' : undefined} plain={plain} variant="primary" onPress={() => actions.rate('up')} />
             <Button key={`alis-skill-down:${skill.id}`} label="Didn't help" hotkey={terminal ? 'n' : undefined} plain={plain} onPress={() => actions.rate('down')} />

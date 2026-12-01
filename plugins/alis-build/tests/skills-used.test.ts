@@ -135,7 +135,7 @@ describe('skills-used', () => {
   })
 
   for (const surface of ['terminal', 'desktop'] as const) {
-    test(`the narrow rating band aligns and wraps its four actions on the ${surface}`, async ($, on) => {
+    test(`the narrow rating band wraps the question and spaces its four actions below it on the ${surface}`, async ($, on) => {
       const skill = { id: 'block-audit', name: 'Block Audit for a service with a very long display name', at: 0, calls: [], turnDone: true, canRate: true }
       const pressed: string[] = []
       const actions = {
@@ -153,8 +153,17 @@ describe('skills-used', () => {
       expect(await ui.drawn()).toMatchObject({
         props: { flexDirection: 'column', paddingY: 'xs', rowGap: 'xs' },
         children: [
-          { props: { flexDirection: 'row', alignItems: 'center' }, children: [{ props: { width: indent } }, { type: 'Box' }] },
-          { props: { marginLeft: indent }, children: surface === 'terminal' ? [buttons, { type: 'Text' }] : [buttons] },
+          {
+            props: { flexDirection: 'row', alignItems: 'flex-start' },
+            children: [
+              { props: { width: indent } },
+              {
+                props: { minWidth: 0, flexShrink: 1 },
+                children: [{ type: 'Text', props: { wrap: 'wrap' }, children: [`How was the skill ${skill.name}?`] }],
+              },
+            ],
+          },
+          { props: { marginLeft: indent, marginTop: 'md' }, children: surface === 'terminal' ? [buttons, { type: 'Text' }] : [buttons] },
         ],
       })
       for (const [action, letter] of [['up', 'y'], ['down', 'n'], ['more', 'm'], ['later', 'x']]) {
