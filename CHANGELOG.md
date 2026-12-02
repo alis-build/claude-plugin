@@ -4,6 +4,14 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.49.0](https://github.com/alis-build/claude-plugin/compare/v0.48.3...v0.49.0) (2026-12-02)
+
+### Features
+
+#### Report broken Alis steps in the current session ([269eec3](https://github.com/alis-build/claude-plugin/commit/269eec3e9c0c3ce21e195cdaa91d54486eaf139a))
+
+Look up shared workarounds, report a recurring problem and verify a shipped fix from the agent session.
+
 ## [0.48.3](https://github.com/alis-build/claude-plugin/compare/v0.48.2...v0.48.3) (2026-11-30)
 
 ### Fixes
