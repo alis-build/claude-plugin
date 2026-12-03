@@ -4,6 +4,14 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.49.1](https://github.com/alis-build/claude-plugin/compare/v0.49.0...v0.49.1) (2026-12-03)
+
+### Fixes
+
+#### Allow specialist conversation reads in plan mode ([3c1b858](https://github.com/alis-build/claude-plugin/commit/3c1b858ef61ee26c99fc4d8ddee3fd8ed8b6f4c1))
+
+Claude can list specialist conversations and read a ticket while planning, including through the support alias. Commands that download attachments or send messages still require execution mode.
+
 ## [0.49.0](https://github.com/alis-build/claude-plugin/compare/v0.48.3...v0.49.0) (2026-12-02)
 
 ### Features
