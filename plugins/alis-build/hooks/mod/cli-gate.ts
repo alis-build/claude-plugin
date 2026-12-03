@@ -1,7 +1,6 @@
 // The permission gate for `alis …` Bash commands: a pure port of decide()
 // in hooks/cli-hook.py. Same tables, same order of checks, same answers;
 // the adapter in cli-gate-classic.ts is the only place that touches `$`.
-import { insertFlagsBeforeSeparator } from './argv'
 import { literalArgv, shellJoin } from './shell'
 
 export const GUIDANCE =
@@ -11,7 +10,7 @@ export const GUIDANCE =
   'A Claude background-task ID is not an Alis operation ID.'
 
 const GLOBALS = new Set(['--cwd', '--session-id', '--client-plugin', '--client-call'])
-const BOOLS = new Set(['--json', '--verbose', '--approve', '--confirm-production', '--yes', '--reveal', '--help', '-h'])
+const BOOLS = new Set(['--json', '--verbose', '--quiet', '--approve', '--confirm-production', '--yes', '--reveal', '--help', '-h'])
 const READ_TOP = new Set(['docs', 'doctor', 'whoami', 'version', 'ask', 'presence', 'credits', 'catch-up'])
 const READ_PATHS = new Set(
   [
@@ -46,7 +45,7 @@ const WORKFLOW_PATHS = new Set(['packages install', 'packages upgrade', 'package
 const HANDOFF_READ = new Set(['workstation handoff status', 'workstation handoff targets'])
 const ALIASES: Record<string, string> = {
   env: 'environment', envs: 'environment', environments: 'environment',
-  block: 'blocks', op: 'operations', ops: 'operations',
+  block: 'blocks', op: 'operations', ops: 'operations', support: 'specialist',
 }
 const GUARD_FLAGS = new Set(['--confirm-production', '--approve', '--yes'])
 const CONSENT_FLAGS = new Set(['--approve', '--yes'])
@@ -148,7 +147,7 @@ export function decide(input: GateInput): GateDecision {
   if ((input.toolName ?? 'Bash') !== 'Bash' || typeof command !== 'string') return { matched: false }
   if (!ALIS_LINE.test(command)) return { matched: false }
 
-  let argv = literalArgv(command)
+  const argv = literalArgv(command)
   if (!argv) return { matched: true, additionalContext: GUIDANCE }
   const path = commandPath(argv)
   if (path.length === 0) {
@@ -161,8 +160,18 @@ export function decide(input: GateInput): GateDecision {
   }
   const top = path[0] as string
   const allowed = (input.allowedSubcmds ?? '').split(/\s+/).filter(Boolean)
-  const separator = argv.indexOf('--')
-  const options = argv.slice(1, separator === -1 ? undefined : separator)
+  const ticketRead = top === 'specialist' && ['get', 'tickets', 'conversations'].includes(path[1] ?? '')
+  let end = 1
+  for (; end < argv.length; end++) {
+    const arg = argv[end] as string
+    // A ticket flag that takes a value can consume a literal "--".
+    if (ticketRead && (GLOBALS.has(arg) || ['--last', '--download', '--state', '--portal'].includes(arg))) {
+      end++
+      continue
+    }
+    if (arg === '--') break
+  }
+  const options = argv.slice(1, end)
   const flags = new Set(options.filter(a => a.startsWith('-')).map(a => a.split('=')[0] as string))
   const hasAny = (set: Set<string>) => [...flags].some(f => set.has(f))
 
@@ -185,20 +194,22 @@ export function decide(input: GateInput): GateDecision {
   })
   if (helpRequested) guarded = secrets = false
   const handoffRead = HANDOFF_READ.has(commandPath(argv, 3).join(' '))
-  const readOnly = READ_TOP.has(top) || READ_PATHS.has(path.join(' ')) || READ_NESTED.has(commandPath(argv, 3).join(' ')) || handoffRead || helpRequested
+  // Reading a ticket with --download also writes attachments to disk.
+  const readOnly = (ticketRead && !flags.has('--download')) || READ_TOP.has(top) || READ_PATHS.has(path.join(' ')) || READ_NESTED.has(commandPath(argv, 3).join(' ')) || handoffRead || helpRequested
   const privateArtifact = !flags.has('--publish') && (PRIVATE_ARTIFACT.has(path.join(' ')) || PRIVATE_ARTIFACT.has(commandPath(argv, 3).join(' ')))
 
   const result: GateDecision & { matched: true } = { matched: true }
   if (input.permissionMode === 'plan' && (guarded || !readOnly)) {
     return { ...result, decision: 'deny', reason: PLAN_DENY }
   }
+  const extraFlags: string[] = []
   if (guarded) {
     result.decision = 'ask'
     result.reason = secrets ? SECRET_REASON : ASK_REASON
     // Native confirmation displays this modified command. Execution then
     // satisfies the CLI's non-production confirmation once. Never add the
     // production flag: the CLI must first resolve its exact target/version.
-    if (!hasAny(CONSENT_FLAGS)) argv = insertFlagsBeforeSeparator(argv, ['--approve'])
+    if (!hasAny(CONSENT_FLAGS)) extraFlags.push('--approve')
   } else if (allowed.length > 0 && !allowed.includes(top)) {
     return { matched: false }
   } else if (readOnly) {
@@ -209,7 +220,7 @@ export function decide(input: GateInput): GateDecision {
     if (input.automationTier === 'manual' && !(top === 'define' && flags.has('--dry-run'))) {
       result.decision = 'ask'
       result.reason = MANUAL_REASON
-      argv = insertFlagsBeforeSeparator(argv, ['--approve'])
+      extraFlags.push('--approve')
     } else {
       result.decision = 'allow'
       result.reason = ALLOW_REASON
@@ -220,17 +231,18 @@ export function decide(input: GateInput): GateDecision {
   // Identity travels with this call, never a shared file, and grants nothing.
   const sid = input.sessionId
   if (typeof sid === 'string' && SESSION_ID.test(sid) && !flags.has('--session-id')) {
-    argv = insertFlagsBeforeSeparator(argv, ['--session-id', sid])
+    extraFlags.push('--session-id', sid)
   }
   // The plugin names itself so the CLI's outcome facts carry its version.
   if (input.clientPlugin && !flags.has('--client-plugin')) {
-    argv = insertFlagsBeforeSeparator(argv, ['--client-plugin', input.clientPlugin])
+    extraFlags.push('--client-plugin', input.clientPlugin)
   }
   // A command that starts an operation names its call. It identifies the
   // call and grants nothing.
   if (input.clientCall && CALL_ID.test(input.clientCall) && startsOperation(path) && !flags.has('--client-call')) {
-    argv = insertFlagsBeforeSeparator(argv, ['--client-call', input.clientCall])
+    extraFlags.push('--client-call', input.clientCall)
   }
+  argv.splice(end, 0, ...extraFlags)
   const updated = { ...toolInput, command: shellJoin(argv) }
   if (updated['command'] !== command) result.updatedInput = updated
   return result

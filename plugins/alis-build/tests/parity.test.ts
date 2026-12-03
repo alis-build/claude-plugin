@@ -6,11 +6,11 @@ import { PARITY } from './fixtures/parity'
 
 tier('user')
 
-// Recorded answers from the Python gate at v0.37.2, also checked by the
+// Shared expectations based on the Python gate at v0.37.2, also checked by the
 // native CLI in internal/pluginhooks/testdata/permission-parity.json. Update
 // both corpora and both implementations when changing the permission policy.
 describe('parity', () => {
-  test('decide() agrees with the Python gate on every recorded case', () => {
+  test('decide() matches the shared permission policy for every case', () => {
     const mismatches: string[] = []
     for (const c of PARITY) {
       const mine = toPreToolUseResult(

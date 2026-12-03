@@ -1,4 +1,4 @@
-// Recorded from the Python permission gate at v0.37.2. The native CLI checks
+// Based on the Python gate at v0.37.2, with subsequent policy changes. The native CLI checks
 // the same corpus in internal/pluginhooks/testdata/permission-parity.json.
 export type ParityCase = { command: string; mode: string; allowed: string; tier: string; python: Record<string, unknown> | null }
 export const PARITY: readonly ParityCase[] = [
@@ -5700,7 +5700,13 @@ export const PARITY: readonly ParityCase[] = [
   "allowed": "",
   "tier": "",
   "python": {
-   "hookEventName": "PreToolUse"
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis specialist get tickets/1 --json --session-id session-a",
+    "timeout": 120000
+   }
   }
  },
  {
@@ -5709,7 +5715,13 @@ export const PARITY: readonly ParityCase[] = [
   "allowed": "",
   "tier": "manual",
   "python": {
-   "hookEventName": "PreToolUse"
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis specialist get tickets/1 --json --session-id session-a",
+    "timeout": 120000
+   }
   }
  },
  {
@@ -5733,8 +5745,12 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis specialist get tickets/1 --json --session-id session-a",
+    "timeout": 120000
+   }
   }
  },
  {
@@ -5744,8 +5760,12 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "manual",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis specialist get tickets/1 --json --session-id session-a",
+    "timeout": 120000
+   }
   }
  },
  {
@@ -5753,22 +5773,14 @@ export const PARITY: readonly ParityCase[] = [
   "mode": "plan",
   "allowed": "context doctor",
   "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
-  }
+  "python": null
  },
  {
   "command": "alis specialist get tickets/1 --json",
   "mode": "plan",
   "allowed": "context doctor",
   "tier": "manual",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
-  }
+  "python": null
  },
  {
   "command": "alis specialist get tickets/1 --json",
@@ -5776,7 +5788,13 @@ export const PARITY: readonly ParityCase[] = [
   "allowed": "",
   "tier": "",
   "python": {
-   "hookEventName": "PreToolUse"
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis specialist get tickets/1 --json --session-id session-a",
+    "timeout": 120000
+   }
   }
  },
  {
@@ -5785,7 +5803,13 @@ export const PARITY: readonly ParityCase[] = [
   "allowed": "",
   "tier": "manual",
   "python": {
-   "hookEventName": "PreToolUse"
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis specialist get tickets/1 --json --session-id session-a",
+    "timeout": 120000
+   }
   }
  },
  {
@@ -11014,6 +11038,179 @@ export const PARITY: readonly ParityCase[] = [
    "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis specialist tickets --state all --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis specialist tickets --state all --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis specialist conversations --inbox --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis specialist conversations --inbox --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis support tickets --state all --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis support tickets --state all --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis support conversations --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis support conversations --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis support get tickets/1 --last 2 --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis support get tickets/1 --last 2 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis specialist get tickets/1 --download ./attachments --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis support get --download=./attachments tickets/1",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis support send-message --message hello",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis specialist get tickets/1 --approve",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis specialist get tickets/1 --download ./attachments",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis --quiet specialist get tickets/1",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis --quiet specialist get tickets/1 --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis support get -- tickets/1",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis support get --session-id session-a -- tickets/1",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis support get --cwd -- tickets/1",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis support get --cwd -- tickets/1 --session-id session-a",
     "timeout": 120000
    }
   }
