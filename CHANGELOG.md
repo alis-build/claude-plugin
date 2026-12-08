@@ -4,6 +4,14 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.49.3](https://github.com/alis-build/claude-plugin/compare/v0.49.2...v0.49.3) (2026-12-08)
+
+### Fixes
+
+#### Remove the Claude operations pane ([04d7160](https://github.com/alis-build/claude-plugin/commit/04d716045e760f94de71161a298440d7646d2bf2))
+
+Remove /alis ops, its recurring operation-list requests, and the Follow button that opened the pane. Build and deploy rows continue to show progress for individual operations.
+
 ## [0.49.2](https://github.com/alis-build/claude-plugin/compare/v0.49.1...v0.49.2) (2026-12-08)
 
 ### Fixes
