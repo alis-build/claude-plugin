@@ -4,6 +4,14 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.49.2](https://github.com/alis-build/claude-plugin/compare/v0.49.1...v0.49.2) (2026-12-08)
+
+### Fixes
+
+#### Remove builder presence from the Claude mod ([0a3b48a](https://github.com/alis-build/claude-plugin/commit/0a3b48a11e57dbd60d40d5024e898b8d1cfef6c1))
+
+Remove background presence polling, the teammate footer and arrival notices, and /alis who. This stops each open mod session from repeatedly reading the product roster.
+
 ## [0.49.1](https://github.com/alis-build/claude-plugin/compare/v0.49.0...v0.49.1) (2026-12-03)
 
 ### Fixes
