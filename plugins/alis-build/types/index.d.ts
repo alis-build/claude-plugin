@@ -3,25 +3,6 @@
 // reads this file on its own, so it imports nothing; the modules take these
 // shapes from here.
 
-/** One row of the operations pane (`alis operations list`). */
-export type OperationRow = {
-  name: string
-  type: string
-  target: string
-  startedAt: string
-  status: string | null
-  next: string | null
-  running: boolean
-}
-
-export type OpsPaneState = {
-  isOpen: boolean
-  rows: OperationRow[]
-  refreshedAt: number | null
-  error: string | null
-  isRefreshing: boolean
-}
-
 /** What the platform holds about one session (`alis context session`). */
 export type SessionRecord = {
   id: string
@@ -100,7 +81,6 @@ export type UsedSkill = {
 
 export type SavedState = {
   secrets: SecretsMemo
-  opsPane: OpsPaneState
   handoffPane: HandoffPaneState
   handoffStatusShown: boolean
   /** The calls being followed and the last ones that ended; absent in a snapshot an older version saved. */

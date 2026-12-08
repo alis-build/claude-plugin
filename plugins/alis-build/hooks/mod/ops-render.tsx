@@ -264,12 +264,12 @@ export function renderOpsBand(kit: Kit, ops: readonly LiveWait[], now = Date.now
       {shown.map((op, i) => (
         <Box key={op.operation ?? `starting-${i}`}>{liveRow(kit, surface, lineOf(op, now), columns + INDENT, beatOf(now))}</Box>
       ))}
-      {rest > 0 ? <Text color={KEY.quiet}>{`${rest} more running · /alis ops lists them`}</Text> : null}
+      {rest > 0 ? <Text color={KEY.quiet}>{`${rest} more running`}</Text> : null}
     </Box>
   )
 }
 
-export type FoldActions = { follow: () => void; cancel: () => void; share?: () => void }
+export type FoldActions = { cancel: () => void; share?: () => void }
 
 /** The folded row's tree. */
 export function foldRow(kit: Kit, surface: RenderSurface, fold: FoldLine, actions?: FoldActions): RenderElement {
@@ -308,13 +308,10 @@ export function foldRow(kit: Kit, surface: RenderSurface, fold: FoldLine, action
           <Button key="alis-share" label="Send session to the build team" onPress={actions.share} />
         </Box>
       ) : null}
-      {actions && (fold.follow || fold.cancel) ? (
+      {actions && fold.cancel ? (
         <Box flexDirection="row">
           <Box width={slotCells(surface)} flexShrink={0} />
-          <Box flexDirection="row" gap={1}>
-            {fold.follow ? <Button key="alis-follow" label="Follow" variant="primary" onPress={actions.follow} /> : null}
-            {fold.cancel ? <Button key="alis-cancel" label="Cancel build" onPress={actions.cancel} /> : null}
-          </Box>
+          <Button key="alis-cancel" label="Cancel build" onPress={actions.cancel} />
         </Box>
       ) : null}
     </Box>

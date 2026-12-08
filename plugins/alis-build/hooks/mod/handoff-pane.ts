@@ -72,7 +72,7 @@ function schedule(host: Host, ms: number): void {
   cancelTimer = host.every(ms, () => void refreshHandoff(host))
 }
 
-/** After a reload: opens again a pane the saved state calls open (see resumeOpsPane). */
+/** Reopens the handoff pane after a reload if it was open. */
 export async function resumeHandoffPane(host: Host): Promise<void> {
   handoffPane.busy = null
   const state = handoffPane.state

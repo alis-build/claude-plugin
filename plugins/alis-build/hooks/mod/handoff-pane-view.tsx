@@ -5,9 +5,8 @@
 // and the buttons the current phase allows.
 import type { RenderElement, RenderSurface } from 'claude-code'
 
-import { ACCENT, badge, DANGER, OK, RUNNING } from './brand'
+import { ACCENT, badge, DANGER, OK, RUNNING, type PaneKit } from './brand'
 import { type HandoffPaneState, TERMINAL_PHASES } from './handoff-pane'
-import type { PaneKit } from './ops-pane-view'
 
 export type HandoffPaneActions = { cancel: () => void; reclaim: () => void; refresh: () => void; close: () => void }
 

@@ -6,7 +6,6 @@ import type { CommandSpec } from 'claude-code'
 import { balanceOf, creditsLines, readCredits } from './credits'
 import type { Host } from './host'
 import { handoffStateOf, openHandoffPane } from './handoff-pane'
-import { toggleOpsPane } from './ops-pane'
 import { PLUGIN_VERSION } from './meta'
 import { toggleSessionPane } from './session-pane'
 import { shareSession } from './share'
@@ -15,14 +14,13 @@ import { COVERS } from './tag'
 
 export const COMMAND_SPEC: CommandSpec = {
   name: 'alis',
-  description: 'AlisX: status, operations, this session, credits, skill feedback, send this session, or hand it to a workstation',
-  argumentHint: 'status | ops | session | credits | feedback [skill] <message> | share [note] | handoff [alias]',
+  description: 'AlisX: status, this session, credits, skill feedback, send this session, or hand it to a workstation',
+  argumentHint: 'status | session | credits | feedback [skill] <message> | share [note] | handoff [alias]',
 }
 
 const USAGE = [
-  'usage: status | ops | session | credits | feedback [skill] <message> | share [note] | handoff [alias]',
+  'usage: status | session | credits | feedback [skill] <message> | share [note] | handoff [alias]',
   'status: CLI, workspace, module, skills and handoff state',
-  'ops: open or close the operations pane',
   'session: open or close the pane showing what AlisX holds about this session',
   'credits: your AlisX credits, and how to earn more',
   'feedback [skill] <message>: tell a skill\'s owner how it went',
@@ -35,8 +33,6 @@ export async function runAlisCommand(host: Host, args: string): Promise<{ text: 
   switch (verb ?? 'status') {
     case 'status':
       return { text: await status(host) }
-    case 'ops':
-      return { text: await toggleOpsPane(host) }
     case 'session':
       return { text: await toggleSessionPane(host) }
     case 'credits':

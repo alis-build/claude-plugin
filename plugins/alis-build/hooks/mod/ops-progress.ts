@@ -433,7 +433,6 @@ export type FoldLine = {
   sub?: string
   logsUri?: string
   /** Offer to follow (and cancel) the operation that keeps running. */
-  follow?: boolean
   cancel?: boolean
   /** A platform-side failure: offer to send the session to the build team. */
   share?: boolean
@@ -473,15 +472,15 @@ export function foldLineOf(input: {
       return { tone: 'ok', text: named ? `${named} is defined` : 'The define finished', time, ...rest }
     }
     if (input.outcome !== 'running') {
-      return { tone: 'neutral', text: 'Still defining on AlisX', note: input.outcome === 'interrupted' ? 'you stopped watching, not the define' : `Claude stopped waiting${time ? ` after ${time}` : ''}`, follow: true }
+      return { tone: 'neutral', text: 'Still defining on AlisX', note: input.outcome === 'interrupted' ? 'you stopped watching, not the define' : `Claude stopped waiting${time ? ` after ${time}` : ''}` }
     }
   }
   const still = building || (isBuild && deploys.length === 0) ? 'Still building on AlisX' : 'Still deploying on AlisX'
   if (input.outcome === 'interrupted') {
-    return { tone: 'neutral', text: still, note: 'you stopped watching, not the build', follow: true, cancel: building }
+    return { tone: 'neutral', text: still, note: 'you stopped watching, not the build', cancel: building }
   }
   if (input.outcome === 'detached') {
-    return { tone: 'neutral', text: still, note: `Claude stopped waiting${time ? ` after ${time}` : ''}`, follow: true }
+    return { tone: 'neutral', text: still, note: `Claude stopped waiting${time ? ` after ${time}` : ''}` }
   }
   if (input.outcome === 'running') {
     const what = input.verb === 'define' ? 'Define' : isBuild ? 'Build' : 'Deploy'

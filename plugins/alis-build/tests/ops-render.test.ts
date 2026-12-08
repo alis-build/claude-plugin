@@ -119,8 +119,8 @@ describe('ops-render', () => {
 
   test('the fold reads each ending', () => {
     const last = { ...building(), endedAt: 113_000 }
-    expect(foldOf({ stdout: '', stderr: '', interrupted: true }, last)).toMatchObject({ tone: 'neutral', text: 'Still building on AlisX', note: 'you stopped watching, not the build', follow: true, cancel: true })
-    expect(foldOf({ stdout: '', stderr: `${LEAN}\n{"elapsed":"10:00","warning":"timed out; operation still running","operation":"operations/x"}` }, last)).toMatchObject({ tone: 'neutral', note: 'Claude stopped waiting after 10m 00s', follow: true })
+    expect(foldOf({ stdout: '', stderr: '', interrupted: true }, last)).toMatchObject({ tone: 'neutral', text: 'Still building on AlisX', note: 'you stopped watching, not the build', cancel: true })
+    expect(foldOf({ stdout: '', stderr: `${LEAN}\n{"elapsed":"10:00","warning":"timed out; operation still running","operation":"operations/x"}` }, last)).toMatchObject({ tone: 'neutral', note: 'Claude stopped waiting after 10m 00s' })
     const failedBuild = {
       done: true,
       error: 'build failed',
@@ -204,7 +204,7 @@ describe('ops-render', () => {
       expect(one).not.toContain('more running')
       const many = JSON.stringify(await $.ui.render(band(5) as never))
       expect(many.match(/Building console\.v2 2\.44\.19/g)?.length).toBe(BAND_ROWS)
-      expect(many).toContain('2 more running · /alis ops lists them')
+      expect(many).toContain('2 more running')
     })
   }
 
@@ -216,13 +216,12 @@ describe('ops-render', () => {
   })
 
   for (const surface of ['terminal', 'desktop'] as const) {
-    test(`a stopped watch offers Follow and Cancel on the ${surface}`, async ($, on) => {
+    test(`a stopped watch offers Cancel build on the ${surface}`, async ($, on) => {
       on('ui.render', { component: 'ToolResult' }, ($, e) =>
-        renderOpsResult($.ui.resolve(e), { stdout: '', stderr: '', interrupted: true }, building(), e.surface, { follow: () => undefined, cancel: () => undefined }) ?? ({ type: 'Text', props: {}, children: ['engine'] } as never),
+        renderOpsResult($.ui.resolve(e), { stdout: '', stderr: '', interrupted: true }, building(), e.surface, { cancel: () => undefined }) ?? ({ type: 'Text', props: {}, children: ['engine'] } as never),
       )
       const drawn = JSON.stringify(await $.ui.render({ surface, component: 'ToolResult', requestId: 't3', props: { tool_use_id: 't3', tool: 'Bash', output: { stdout: '', stderr: '', interrupted: true }, isErrored: false } }))
       expect(drawn).toContain('Still building on AlisX')
-      expect(drawn).toContain('"label":"Follow"')
       expect(drawn).toContain('"label":"Cancel build"')
     })
   }

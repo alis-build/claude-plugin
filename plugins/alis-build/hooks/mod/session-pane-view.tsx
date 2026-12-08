@@ -5,10 +5,8 @@
 // the buttons. No hotkeys: a docked pane leaves the keyboard to the prompt.
 import type { RenderElement, RenderSurface } from 'claude-code'
 
-import { badge, DANGER } from './brand'
+import { badge, DANGER, type PaneKit } from './brand'
 import { EARN_NOTE } from './credits'
-import { agoOf } from './ops-pane'
-import type { PaneKit } from './ops-pane-view'
 import { durationOf, type SessionPaneState, type SessionRecord } from './session-pane'
 
 export type SessionPaneActions = { share: () => void; refresh: () => void; close: () => void }
@@ -76,4 +74,14 @@ export function renderSessionPane(kit: PaneKit, state: SessionPaneState, actions
       <Text dimColor>{`Sending this session: ${EARN_NOTE.charAt(0).toLowerCase()}${EARN_NOTE.slice(1)}`}</Text>
     </Box>
   )
+}
+
+function agoOf(startedAt: string, now = Date.now()): string {
+  const at = Date.parse(startedAt)
+  if (Number.isNaN(at)) return startedAt || '?'
+  const s = Math.max(0, Math.floor((now - at) / 1000))
+  if (s < 60) return `${s}s ago`
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`
+  if (s < 86_400) return `${Math.floor(s / 3600)}h ago`
+  return `${Math.floor(s / 86_400)}d ago`
 }

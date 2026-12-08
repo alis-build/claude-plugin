@@ -12,7 +12,7 @@ const version = (run: Run) =>
 
 describe('alis-command', () => {
   test('the command is named alis with a hint', () => {
-    expect(COMMAND_SPEC).toEqual({ name: 'alis', description: expect.any(String), argumentHint: 'status | ops | session | credits | feedback [skill] <message> | share [note] | handoff [alias]' })
+    expect(COMMAND_SPEC).toEqual({ name: 'alis', description: expect.any(String), argumentHint: 'status | session | credits | feedback [skill] <message> | share [note] | handoff [alias]' })
   })
 
   test('status reports the CLI, workspace, module coverage and handoff claim', async () => {
@@ -47,7 +47,11 @@ describe('alis-command', () => {
   })
 
   test('anything else prints usage', async () => {
-    expect((await runAlisCommand(fakeHost(), 'frobnicate')).text).toContain('usage: status')
+    const host = fakeHost()
+    expect((await runAlisCommand(host, 'frobnicate')).text).toContain('usage: status')
+    expect((await runAlisCommand(host, 'ops')).text).toContain('usage: status')
+    expect(host.runs).toEqual([])
+    expect(host.panes.opened).toEqual([])
   })
 
   test('workspaceOf follows the alis.build layout', () => {

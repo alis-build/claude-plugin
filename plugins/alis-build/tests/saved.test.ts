@@ -1,7 +1,6 @@
 import { describe, expect, test, tier } from 'claude-code/testing'
 
 import { handoffPane, onHandoffPaneClosed, resumeHandoffPane } from '../hooks/mod/handoff-pane'
-import { onOpsPaneClosed, OPS_PANE_ID, opsPane, resumeOpsPane } from '../hooks/mod/ops-pane'
 import { finishedOf, forgetOps, liveOf, POLL_EVERY, resumeOps, watchAlisCall } from '../hooks/mod/ops-live'
 import { restore, snapshot } from '../hooks/mod/saved'
 import { forgetSecrets, maskRow, noteBashCall, secretsAnswer } from '../hooks/mod/secrets'
@@ -17,8 +16,6 @@ const write = (content: string) => ({ hook_event_name: 'PostToolUse', tool_name:
 function reset(): void {
   forgetSecrets()
   forgetOps()
-  onOpsPaneClosed()
-  Object.assign(opsPane, { rows: [], refreshedAt: null, error: null, isRefreshing: false })
   onHandoffPaneClosed()
   Object.assign(handoffPane, { state: null, refreshedAt: null, error: null, busy: null })
 }
@@ -48,25 +45,16 @@ describe('saved', () => {
     expect(snapshot()).toEqual(before)
   })
 
-  test('a pane saved open opens again after a reload, and a closed one stays closed', async () => {
+  test('the handoff pane reopens after a reload when it was saved open', async () => {
     reset()
     const host = fakeHost({ answer: () => ({ exitCode: 0, stdout: '{"operations":[]}', stderr: '' }) })
-    await resumeOpsPane(host)
     await resumeHandoffPane(host)
     expect(host.panes.opened).toEqual([])
-
-    // A reload drops the pane mid-refresh with the old code, unheard.
-    restore({ ...snapshot(), opsPane: { ...opsPane, isOpen: true, isRefreshing: true } })
-    await resumeOpsPane(host)
-    expect(host.panes.opened.map(p => p.id)).toEqual([OPS_PANE_ID])
-    expect(host.timers.filter(t => !t.cancelled)).toHaveLength(1)
-    expect(host.runs.length).toBeGreaterThan(0)
-    expect(opsPane.isRefreshing).toBe(false)
 
     const handoff = { id: 'a'.repeat(32), target: 'ws', phase: 'running', safeToClose: false, error: null, url: null, reclaim: null, next: null }
     restore({ ...snapshot(), handoffPane: { isOpen: true, state: handoff, refreshedAt: 1, error: null, busy: 'cancel' } })
     await resumeHandoffPane(host)
-    expect(host.panes.opened.map(p => p.id)).toEqual([OPS_PANE_ID, 'alis-handoff'])
+    expect(host.panes.opened.map(p => p.id)).toEqual(['alis-handoff'])
     expect(handoffPane.busy).toBeNull()
     reset()
   })

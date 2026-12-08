@@ -22,7 +22,7 @@ Use this plugin to let Claude Code work with build environments, products, servi
 - A skill the Skill store ranks as a match for your request is noted beside the prompt, so Claude can load it: one skill at most, and up to three in plan mode (the same hook; needs `alis` 1.187.18 or later, and with an older `alis` only plan mode is covered). It costs each prompt most of a second and sends the prompt text to the Skill store; `ALIS_SUGGEST_ALWAYS=0` keeps it to wake phrases and plan mode. Guesses from the CLI's local word matcher are still dropped, because they named unrelated skills too often
 - Structured CLI workflows run with the CLI's automation tier; guarded actions use Claude's native confirmation
 - In plan mode, Claude can list conversations with `alis specialist tickets` and read one with `alis specialist get`. Saving attachments with `--download` requires execution mode.
-- Function hooks (Claude Code mods): on Claude Code 2.1.287 or later, where Claude Code has the feature switched on, the permission gate, handoff lifecycle and wake-phrase routing run inside Claude Code's plugin engine instead of shell scripts, and `/alis status`, `/alis ops`, `/alis session`, `/alis credits`, `/alis feedback`, `/alis share` and `/alis handoff [alias]` are available; elsewhere the shell hooks run exactly as before
+- Function hooks (Claude Code mods): on Claude Code 2.1.287 or later, where Claude Code has the feature switched on, the permission gate, handoff lifecycle and wake-phrase routing run inside Claude Code's plugin engine instead of shell scripts, and `/alis status`, `/alis session`, `/alis credits`, `/alis feedback`, `/alis share` and `/alis handoff [alias]` are available; elsewhere the shell hooks run exactly as before
 - A skill from the Skill store shows when it is in use: the call that loaded it reads "Skill Block Audit · from the AlisX Skill store", and a dim label in the prompt footer names it for the rest of the session. Once the turn ends, the rating buttons appear below the question and wrap to fit. In Claude Desktop, click a rating button. In the terminal, press **Ctrl+X** then **Tab** to focus the band, then use **Y** for **Helped**, **N** for **Didn't help**, **M** for **Say more**, or **X** for **Not now**. A rating goes to the skill's owner. `/alis feedback [skill] <message>` sends written feedback and asks whether to attach the session. A rated skill is eligible for another rating when it changes.
 - `/alis share [note]` sends this session to the AlisX build team. It first shows what would leave your machine (size, lines kept, credentials masked) and sends only on your answer. A build or deploy that failed on the platform's side offers the same from its row
 - A session the AlisX build team finds useful earns you credits: they add them to your account, for you, and the next session you start says so once. `/alis credits` shows what you can draw on, what you earned and what you have used this period; `/alis status` carries the balance too. It needs an alis CLI that has `alis credits`
@@ -195,13 +195,6 @@ With the module active:
 - `/alis share [note]` runs `alis specialist send-message --attach-session` as a
   dry run, shows the result in Claude Code's own dialog, and sends on **Send
   session** only, bound to the reviewed message by its digest
-- `/alis ops` opens a pane (docked beside the transcript in the fullscreen layout,
-  inline otherwise) listing the operations this machine started, running ones
-  first with their state, refreshed every five seconds while open; each running
-  operation has a **Wait** and a **Cancel** button that hand Claude the matching
-  `alis operations …` command as a prompt, so the permission gate and your
-  confirmation stay in charge. Click **Refresh** or **Close**, or run `/alis ops`
-  again to close it; a docked pane leaves the keyboard to the prompt
 - while `alis operations wait <op> --json` runs in a Bash call, a live line under
   its row shows the elapsed time, the operation's state and the CLI's latest
   progress line as it streams (the module follows the operation with its own
@@ -216,8 +209,7 @@ With the module active:
 - a reload of the plugin's code (a plugin update, `/reload-plugins`) picks up
   where it was: the module keeps its session state in Claude Code's `$.state`
   (declared in `types/index.d.ts`), so secrets already reported are not reported
-  again, and an open `/alis ops` or handoff pane opens
-  again and resumes refreshing
+  again, and an open handoff pane opens again and resumes refreshing
 
 The two sides never run one job twice: the module tags each classic hook event
 with `alis_module` (the jobs it serves) and a shell hook whose token is listed

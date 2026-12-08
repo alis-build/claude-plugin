@@ -78,7 +78,7 @@ describe('share', () => {
     expect(fold).toMatchObject({ tone: 'error', share: true })
 
     let pressed = 0
-    on('ui.render', { component: 'ToolResult' }, ($, e) => foldRow($.ui.resolve(e), e.surface, fold!, { follow: () => {}, cancel: () => {}, share: () => void (pressed += 1) }))
+    on('ui.render', { component: 'ToolResult' }, ($, e) => foldRow($.ui.resolve(e), e.surface, fold!, { cancel: () => {}, share: () => void (pressed += 1) }))
     const drawn = JSON.stringify(await $.ui.render({ surface: 'terminal', component: 'ToolResult', requestId: 't', props: { tool_use_id: 't', tool: 'Bash', output: {}, isErrored: true } }))
     expect(drawn).toContain('"label":"Send session to the build team"')
     expect(pressed).toBe(0)

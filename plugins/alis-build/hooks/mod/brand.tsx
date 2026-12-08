@@ -71,6 +71,7 @@ const MARK_W = 10
 const MARK_H = 17
 
 export type MarkKit = Pick<Elements['terminal'], 'Text'> & { Svg?: (props: SvgProps) => RenderElement; Image?: (props: ImageProps) => RenderElement }
+export type PaneKit = Pick<Elements['terminal'], 'Box' | 'Text' | 'Button' | 'Link'> & Pick<MarkKit, 'Svg' | 'Image'>
 
 /** Cells the mark takes on a line, for layout sums. */
 export function markCells(surface: RenderSurface): number {

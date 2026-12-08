@@ -12,8 +12,6 @@ import { renderAlisOutput } from './mod/alis-render'
 import { HANDOFF_PANE_ID, handoffActions, handoffPane, onHandoffPaneClosed, resumeHandoffPane } from './mod/handoff-pane'
 import { renderHandoffPane } from './mod/handoff-pane-view'
 import { backgroundOps, finishedOf, followedElsewhere, liveOf, namesFor, opsAmong, resumeOps, watchAlisCall } from './mod/ops-live'
-import { onOpsPaneClosed, OPS_PANE_ID, opsActions, opsPane, resumeOpsPane, showOpsPane } from './mod/ops-pane'
-import { renderOpsPane } from './mod/ops-pane-view'
 import { renderLiveRow, renderOpsBand, renderOpsResult, renderOpsRunning, withRowsBelow } from './mod/ops-render'
 import { productOf } from './mod/ops-progress'
 import { onSessionPaneClosed, resumeSessionPane, SESSION_PANE_ID, sessionActions, sessionPane } from './mod/session-pane'
@@ -90,10 +88,9 @@ export function hostOf($: HostNouns): Host {
   }
 }
 
-/** What a folded row's Follow and Cancel build do. */
-function opsFollow(host: Host, operation: string | null | undefined) {
+/** Actions offered on a folded operation result. */
+function opsResultActions(host: Host, operation: string | null | undefined) {
   return {
-    follow: () => void showOpsPane(host),
     share: () => void shareFromRow(host),
     cancel: () => void host.submitPrompt(operation ? `Cancel ${operation} with: alis operations cancel ${operation} --json` : 'Cancel the running alis build with alis operations cancel.'),
   }
@@ -141,7 +138,6 @@ export const register: Register = on => {
     setMarkFile(pictures && cell && (await host.exists(cell)) ? cell : null)
     try {
       restore((await $.state.get(SAVED)).value)
-      await resumeOpsPane(host)
       resumeOps(host)
       await resumeHandoffPane(host)
       await resumeSessionPane(host)
@@ -207,7 +203,7 @@ export const register: Register = on => {
     const opRows = ops.flatMap(op => {
       const row = op.live
         ? renderLiveRow(kit, op.live, now, e.surface, e.viewport?.columns)
-        : renderOpsResult(kit, undefined, op.finished, e.surface, opsFollow(host, op.finished.operation))
+        : renderOpsResult(kit, undefined, op.finished, e.surface, opsResultActions(host, op.finished.operation))
       return row ? [{ key: op.id, row }] : []
     })
     const rows = [...skillRows, ...opRows]
@@ -229,15 +225,6 @@ export const register: Register = on => {
     const ask = renderSkillAsk(kit, e.surface, asked, skillActions(hostOf($), asked.id))
     return band ? withRowsBelow(kit, band, [{ key: 'alis-skill-ask', row: ask }]) : ask
   })
-  // The operations pane (/alis ops): drawn from the module's state while
-  // open, refreshed on the clock; a close from anywhere stops the refresh.
-  on('ui.render', { component: 'Pane', requestId: OPS_PANE_ID }, ($, e) => renderOpsPane($.ui.resolve(e), opsPane, opsActions(hostOf($)), e.props.bodyColumns, Date.now(), e.surface))
-  on('ui.close', { id: OPS_PANE_ID }, ($, e, next) => {
-    onOpsPaneClosed()
-    hostOf($).save()
-    return next(e)
-  })
-
   // The session pane (/alis session): what AlisX holds about this session.
   on('ui.render', { component: 'Pane', requestId: SESSION_PANE_ID }, ($, e) => renderSessionPane($.ui.resolve(e), sessionPane, sessionActions(hostOf($)), Date.now(), e.surface))
   on('ui.close', { id: SESSION_PANE_ID }, ($, e, next) => {
@@ -285,7 +272,7 @@ export const register: Register = on => {
       const product = deployment ? productOf(deployment) : undefined
       if (product) names = await namesFor(host, product).catch(() => ({}))
     }
-    return renderOpsResult($.ui.resolve(e), e.props.output, last, e.surface, opsFollow(host, last?.operation), names) ?? next(e)
+    return renderOpsResult($.ui.resolve(e), e.props.output, last, e.surface, opsResultActions(host, last?.operation), names) ?? next(e)
   })
   on('ui.render', { component: 'CommandOutput', props: { command: 'alis' } }, ($, e, next) => renderAlisOutput($.ui.resolve(e), e.props.text) ?? next(e))
 }
