@@ -4,7 +4,7 @@
 // segment here and the line is the segments that are set, in a fixed order.
 import type { Host } from './host'
 
-const ORDER = ['handoff', 'presence'] as const
+const ORDER = ['handoff'] as const
 export type StatusSegment = (typeof ORDER)[number]
 
 const segments = new Map<StatusSegment, string>()

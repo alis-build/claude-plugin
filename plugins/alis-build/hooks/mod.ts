@@ -16,7 +16,6 @@ import { onOpsPaneClosed, OPS_PANE_ID, opsActions, opsPane, resumeOpsPane, showO
 import { renderOpsPane } from './mod/ops-pane-view'
 import { renderLiveRow, renderOpsBand, renderOpsResult, renderOpsRunning, withRowsBelow } from './mod/ops-render'
 import { productOf } from './mod/ops-progress'
-import { presenceModeOf, startPresence } from './mod/presence'
 import { onSessionPaneClosed, resumeSessionPane, SESSION_PANE_ID, sessionActions, sessionPane } from './mod/session-pane'
 import { renderSessionPane } from './mod/session-pane-view'
 import { graphicsFrom, MARK_CELL_PNG, setMarkFile } from './mod/brand'
@@ -151,8 +150,6 @@ export const register: Register = on => {
     }
     // Credits the build team added since the last session: one thank-you each, never awaited.
     void announceEarned(host)
-    // Who else is in this service: read now and on the clock, never awaited.
-    void startPresence(host).catch(error => host.debug(`presence: could not start: ${String(error)}`))
     return next(e)
   }).catch(($, e, next) => next(e))
   on('command.run', { command: 'alis' }, ($, e) => runAlisCommand(hostOf($), e.args))
@@ -187,10 +184,10 @@ export const register: Register = on => {
     const skill = skillForCall(e.props.tool_use_id)
     return skill ? renderSkillRow($.ui.resolve(e), e.surface, skill) : next(e)
   })
-  // The skill in use and the teammates in this service, as dim labels in the prompt footer.
+  // The skill in use, as a dim label in the prompt footer.
   on('ui.render', { component: 'SessionMode' }, ($, e, next) => {
-    const labels = [skillModeOf(), presenceModeOf()].filter((label): label is string => !!label)
-    return next(labels.length > 0 ? { ...e, props: { ...e.props, modes: [...e.props.modes, ...labels] } } : e)
+    const label = skillModeOf()
+    return next(label ? { ...e, props: { ...e.props, modes: [...e.props.modes, label] } } : e)
   })
   on('ui.render', { component: 'ToolUse', props: { tool: 'Bash' } }, async ($, e, next) => {
     const wait = liveOf(e.props.tool_use_id)
