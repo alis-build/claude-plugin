@@ -4,6 +4,14 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.49.4](https://github.com/alis-build/claude-plugin/compare/v0.49.3...v0.49.4) (2026-12-19)
+
+### Fixes
+
+#### A shorter question before a production deploy ([1ddbd10](https://github.com/alis-build/claude-plugin/commit/1ddbd107ea4b1381817b60be3cffd32a6fcedba4))
+
+The dialog now asks "Deploy acme.sm.hello.v1 1.2.3 to Production?", without the environment's ID, its ACTIVE status or the --confirm-production flag, so it can be read at a glance on a phone. A target that is or may be a production environment always says production.
+
 ## [0.49.3](https://github.com/alis-build/claude-plugin/compare/v0.49.2...v0.49.3) (2026-12-08)
 
 ### Fixes
