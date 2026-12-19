@@ -38,9 +38,10 @@ describe('deploy-dialog', () => {
 
   test('questionOf names the target, version and every environment', () => {
     expect(questionOf({ target: 'acme.sm.hello.v1', version: '1.2.3', unresolved: ['ghost'], environments: [{ id: 'prod1', displayName: 'Production', production: true, status: 'ACTIVE' }] })).toBe(
-      "Deploy acme.sm.hello.v1 version 1.2.3 to Production (prod1, ACTIVE, PRODUCTION) and ghost (not in the product's environment list) with --confirm-production?",
+      "Deploy acme.sm.hello.v1 1.2.3 to Production and ghost (not in the product's environment list, may be production)?",
     )
-    expect(questionOf({ target: 'x', version: 'latest build', unresolved: [], environments: [] })).toContain('the environment the CLI picks')
+    expect(questionOf({ target: 'x', version: '(latest build)', unresolved: [], environments: [] })).toContain('the environment the CLI picks (may be production)')
+    expect(questionOf({ target: 'x', version: '1.0.0', unresolved: [], environments: [{ id: 'p', displayName: 'Live', production: true, status: 'UPDATING' }] })).toBe('Deploy x 1.0.0 to Live (production, UPDATING)?')
   })
 
   test('calls without --confirm-production, plans, and surfaceless sessions pass straight through', async () => {
@@ -60,7 +61,7 @@ describe('deploy-dialog', () => {
     host.askAnswer = 'Approve'
     let ran = 0
     expect(await confirmDeploy(host, envelope(PROD), async () => ({ result: `ran ${++ran}` }))).toEqual({ result: 'ran 1' })
-    expect(host.asks).toEqual([{ question: 'Deploy acme.sm.hello.v1 version 1.2.3 to Production (prod1, ACTIVE, PRODUCTION) with --confirm-production?', options: { options: ASK_OPTIONS, header: 'Deploy' } }])
+    expect(host.asks).toEqual([{ question: 'Deploy acme.sm.hello.v1 1.2.3 to Production?', options: { options: ASK_OPTIONS, header: 'Deploy' } }])
     expect(approvedCalls.has('t1')).toBe(true)
 
     classicState.permissionMode = 'default'
@@ -89,6 +90,6 @@ describe('deploy-dialog', () => {
     host.dir = '/r/alis.build/acme/build/sm/hello/v1'
     await confirmDeploy(host, envelope('alis deploy -e nope --json --confirm-production'), async () => ({ result: 'ran' }))
     expect(host.runs[0]?.argv).toEqual(['alis', 'environment', 'list', 'acme.sm', '--json'])
-    expect(host.asks[0]?.question).toBe("Deploy acme.sm.hello.v1 version latest build to nope (not in the product's environment list) with --confirm-production?")
+    expect(host.asks[0]?.question).toBe("Deploy acme.sm.hello.v1 (latest build) to nope (not in the product's environment list, may be production)?")
   })
 })

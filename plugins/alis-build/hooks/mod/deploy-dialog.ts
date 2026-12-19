@@ -95,14 +95,24 @@ export type DeployPrompt = {
   unresolved: string[]
 }
 
-/** The question the dialog asks, one sentence the person can answer with a number. */
+/**
+ * The question the dialog asks, short enough to read on a phone. It says
+ * "production" of every target that is or may be one: the AlisX console looks
+ * for that word to ask a second time.
+ */
 export function questionOf(prompt: DeployPrompt): string {
   const envs = [
-    ...prompt.environments.map(env => `${env.displayName} (${env.id}${env.status ? `, ${env.status}` : ''}${env.production ? ', PRODUCTION' : ''})`),
-    ...prompt.unresolved.map(id => `${id} (not in the product's environment list)`),
+    ...prompt.environments.map(env => {
+      const notes = [
+        ...(env.production && !/\bproduction\b/i.test(env.displayName) ? ['production'] : []),
+        ...(env.status && env.status !== 'ACTIVE' ? [env.status] : []),
+      ]
+      return notes.length > 0 ? `${env.displayName} (${notes.join(', ')})` : env.displayName
+    }),
+    ...prompt.unresolved.map(id => `${id} (not in the product's environment list, may be production)`),
   ]
-  const where = envs.length > 0 ? envs.join(' and ') : 'the environment the CLI picks (none named, none resolved)'
-  return `Deploy ${prompt.target} version ${prompt.version} to ${where} with --confirm-production?`
+  const where = envs.length > 0 ? envs.join(' and ') : 'the environment the CLI picks (may be production)'
+  return `Deploy ${prompt.target} ${prompt.version} to ${where}?`
 }
 
 /** Calls (by tool_use_id) the person approved in the dialog; the gate reads one once. */
@@ -128,7 +138,7 @@ export async function confirmDeploy<E extends object, R>(
   const known = product && product.includes('.') ? await environmentsOf(host, product) : []
   const chosen = call.environments.length > 0 ? known.filter(env => call.environments.includes(env.id)) : known.length === 1 ? known : []
   const unresolved = call.environments.filter(id => !known.some(env => env.id === id))
-  const prompt: DeployPrompt = { target: target ?? 'the package of the current directory', version: call.version ?? 'latest build', environments: chosen, unresolved }
+  const prompt: DeployPrompt = { target: target ?? 'the package of the current directory', version: call.version ?? '(latest build)', environments: chosen, unresolved }
 
   let answer: string
   try {
