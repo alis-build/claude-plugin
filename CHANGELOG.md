@@ -4,6 +4,16 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.50.0](https://github.com/alis-build/claude-plugin/compare/v0.49.4...v0.50.0) (2026-12-27)
+
+### Fixes
+
+#### Keep prompt suggestions local by default ([3641abf](https://github.com/alis-build/claude-plugin/commit/3641abff1acf87daa9c75e5afe3e8f91df538022))
+
+The suggestion hook recognizes wake phrases locally, including in plan mode. Set ALIS_SUGGEST_ALWAYS=1 to opt into Skill store ranking, or 0 or off to disable suggestion hints. The opt-in hook forwards only the fields needed for ranking.
+
+Publishing now requires strict checks on the tagged commit. A read-only job builds release notes using a locked git-cliff binary. Only the publishing job receives write permission.
+
 ## [0.49.4](https://github.com/alis-build/claude-plugin/compare/v0.49.3...v0.49.4) (2026-12-19)
 
 ### Fixes
