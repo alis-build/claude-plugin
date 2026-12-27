@@ -1,0 +1,7 @@
+{
+  "name": "changelog",
+  "private": true,
+  "dependencies": {
+    "git-cliff-linux-x64": "2.14.2"
+  }
+}

@@ -2,7 +2,7 @@
 # is one release; .github/workflows/changelog.yml rebuilds CHANGELOG.md from
 # the tags and commit messages when one is pushed. To preview it locally:
 #
-#     npx --yes git-cliff@2.14.2 -o CHANGELOG.md
+#     See CONTRIBUTING.md for the locked Linux x64 preview commands.
 #
 # The commit body is the release note, so it is printed in full under its
 # subject. Anything not in Conventional Commits form (merges included) is

@@ -109,7 +109,14 @@ Pushing the tag runs `.github/workflows/changelog.yml`, which rebuilds
 `CHANGELOG.md` with [git-cliff](https://git-cliff.org) (`cliff.toml`), commits
 it to `main`, and publishes the tag's section as its GitHub Release. An untagged
 version folds into the next tagged one. `CHANGELOG.md` is generated, so don't
-edit it by hand; preview it with `npx --yes git-cliff@2.14.2 -o CHANGELOG.md`.
+edit it by hand. The tag must match the plugin version and pass strict CI.
+A read-only job generates the documents with the locked Linux x64 package.
+Only the publish job can write to the repository. To preview on Linux x64 run
+
+```sh
+npm ci --prefix .github/changelog --ignore-scripts
+.github/changelog/node_modules/git-cliff-linux-x64/bin/git-cliff
+```
 
 ## Commits and pull requests
 

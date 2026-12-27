@@ -14,30 +14,32 @@ const passthrough = async (e: { text: string; context?: readonly string[] }) => 
 const WAKE_HINT = 'The user addressed alis by name. Invoke the alis:discover skill now.'
 
 describe('suggest', () => {
-  test('every prompt reaches the CLI, in a workspace or not, unless ALIS_SUGGEST_ALWAYS=0', async () => {
-    classicState.permissionMode = undefined
-    for (const dir of ['/plain/project', '/Users/me/alis.build/acme/build/sm/hello/v1']) {
-      const host = fakeHost({ answer: () => ({ exitCode: 0, stdout: envelope(WAKE_HINT), stderr: '' }) })
-      host.dir = dir
-      await suggestSkills(host, prompt('add an endpoint'), passthrough)
-      expect(host.runs).toHaveLength(1)
-      // The hook may wait in every mode, and the CLI is told so.
-      expect(host.runs[0]?.init?.timeoutMs).toBe(6000)
-      expect(JSON.parse(host.runs[0]?.init?.stdin ?? '').alis_hook_timeout_ms).toBe(6000)
-      expect(await suggestSkills(host, prompt('alis, add an endpoint'), passthrough)).toEqual({ text: 'alis, add an endpoint', context: [WAKE_HINT] })
-      expect(host.runs).toHaveLength(2)
-      // Switched off, only a prompt that could hold an explicit address is asked about.
-      host.env['ALIS_SUGGEST_ALWAYS'] = '0'
-      expect(await suggestSkills(host, prompt('add an endpoint'), passthrough)).toEqual({ text: 'add an endpoint', context: undefined })
-      expect(host.runs).toHaveLength(2)
-      await suggestSkills(host, prompt('alis, add an endpoint'), passthrough)
-      expect(host.runs).toHaveLength(3)
+  test('default wake hints stay local and 0/off suppress them even in plan mode', async () => {
+    const before = classicState.permissionMode
+    try {
+      for (const mode of ['default', 'plan'] as const) {
+        classicState.permissionMode = mode
+        const host = fakeHost()
+        const text = 'Alis, help me'
+        expect(await suggestSkills(host, prompt(text), passthrough)).toEqual({ text, context: ['Use the alis:discover skill for this request.'] })
+        const capture = 'capture this as a skill'
+        expect(await suggestSkills(host, prompt(capture), passthrough)).toEqual({ text: capture, context: ['Use the alis:capture skill for this request.'] })
+        await suggestSkills(host, prompt('add an endpoint'), passthrough)
+        for (const setting of ['0', 'off', 'unexpected']) {
+          host.env['ALIS_SUGGEST_ALWAYS'] = setting
+          expect(await suggestSkills(host, prompt(text), passthrough)).toEqual({ text, context: undefined })
+        }
+        expect(host.runs).toHaveLength(0)
+      }
+    } finally {
+      classicState.permissionMode = before
     }
   })
 
   test('the CLI gets a classic-shaped payload and a wake hint is attached', async () => {
     classicState.permissionMode = 'plan'
     const host = fakeHost({ answer: () => ({ exitCode: 0, stdout: envelope(WAKE_HINT), stderr: 'progress' }) })
+    host.env['ALIS_SUGGEST_ALWAYS'] = '1'
     host.dir = '/Users/me/alis.build/acme/build/sm/hello/v1'
     const result = await suggestSkills(host, { ...prompt('alis, deploy it'), context: ['earlier'] }, passthrough)
     expect(result).toEqual({ text: 'alis, deploy it', context: ['earlier', WAKE_HINT] })
@@ -63,6 +65,7 @@ describe('suggest', () => {
     ]
     for (const note of notes) {
       const host = fakeHost({ answer: () => ({ exitCode: 0, stdout: envelope(note), stderr: '' }) })
+      host.env['ALIS_SUGGEST_ALWAYS'] = '1'
       host.dir = '/Users/me/alis.build/acme/build/sm/hello/v1'
       const text = 'how are sendgrid templates managed across alis.os?'
       expect(await suggestSkills(host, prompt(text), passthrough)).toEqual({ text, context: undefined })
@@ -80,23 +83,19 @@ describe('suggest', () => {
     try {
       classicState.permissionMode = 'plan'
       let host = fakeHost({ answer: () => ({ exitCode: 0, stdout: envelope(ranked), stderr: '' }) })
+      host.env['ALIS_SUGGEST_ALWAYS'] = '1'
       expect(await suggestSkills(host, prompt(text), passthrough)).toEqual({ text, context: [ranked] })
       expect(host.runs).toHaveLength(1)
       // A local guess is still dropped, in plan mode too.
       host = fakeHost({ answer: () => ({ exitCode: 0, stdout: envelope(guessed), stderr: '' }) })
+      host.env['ALIS_SUGGEST_ALWAYS'] = '1'
       expect(await suggestSkills(host, prompt(text), passthrough)).toEqual({ text, context: undefined })
       // Outside plan mode the same prompt is asked about too.
       classicState.permissionMode = 'default'
       host = fakeHost({ answer: () => ({ exitCode: 0, stdout: envelope(ranked), stderr: '' }) })
+      host.env['ALIS_SUGGEST_ALWAYS'] = '1'
       expect(await suggestSkills(host, prompt(text), passthrough)).toEqual({ text, context: [ranked] })
       expect(host.runs).toHaveLength(1)
-      // Switched off, it never reaches the CLI there, and still does in plan mode.
-      host = fakeHost({ answer: () => ({ exitCode: 0, stdout: envelope(ranked), stderr: '' }) })
-      host.env['ALIS_SUGGEST_ALWAYS'] = '0'
-      expect(await suggestSkills(host, prompt(text), passthrough)).toEqual({ text, context: undefined })
-      expect(host.runs).toHaveLength(0)
-      classicState.permissionMode = 'plan'
-      expect(await suggestSkills(host, prompt(text), passthrough)).toEqual({ text, context: [ranked] })
     } finally {
       classicState.permissionMode = before
     }
@@ -111,6 +110,7 @@ describe('suggest', () => {
     ]
     for (const answer of cases) {
       const host = fakeHost({ answer })
+      host.env['ALIS_SUGGEST_ALWAYS'] = '1'
       host.dir = '/x/alis.build/acme/build/a/v1'
       expect(await suggestSkills(host, prompt('alis, ship it'), passthrough)).toEqual({ text: 'alis, ship it', context: undefined })
     }

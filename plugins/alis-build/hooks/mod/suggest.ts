@@ -1,17 +1,5 @@
-// Per-prompt skill routing (suggest-skills.sh's job). Every prompt goes to the
-// alis CLI, which answers with a hook envelope or nothing, and this hook
-// attaches the answer as context the model reads beside the prompt:
-//   - when the person addresses alis ("alis, …") or asks to capture work as a
-//     skill, the router skill to invoke;
-//   - otherwise, a skill the Skill store ranks as a match for the request
-//     ("Skill store match for this request"), which the CLI asks for once the
-//     prompt passes its gates (alis 1.187.18 or later; before that, in plan
-//     mode only).
-// The CLI's "Possibly relevant Alis skill" notes are dropped: they come from
-// its local word-overlap matcher, which suggested unrelated skills too often
-// to be worth showing.
-// Every failure path leaves the prompt untouched: routing must never break a
-// prompt.
+// Only explicit opt-in permits prompt forwarding for Skill store ranking.
+// Keep the local wake phrases in sync with suggest-skills.sh.
 import type { PromptSubmitInput, PromptSubmitResult } from 'claude-code'
 
 import { classicState } from './classic'
@@ -26,7 +14,6 @@ import type { Host } from './host'
 // Every other prompt is still answered by the bar in a fraction of a second,
 // and an older CLI ignores the field and keeps its short budget.
 const CLI_TIMEOUT_MS = 6_000
-const WAKE_WORDS = /alis|skill/i
 const AMBIENT_NOTE = /^Possibly relevant Alis skills?:/
 
 export async function suggestSkills(
@@ -35,10 +22,16 @@ export async function suggestSkills(
   next: (e: PromptSubmitInput) => Promise<PromptSubmitResult>,
 ): Promise<PromptSubmitResult> {
   try {
-    // ALIS_SUGGEST_ALWAYS=0 goes back to asking only where it used to: for
-    // prompts that could hold an explicit address, and in plan mode.
-    const planning = classicState.permissionMode === 'plan'
-    if ((await host.suggestAlways()) === '0' && !planning && !WAKE_WORDS.test(e.text)) return next(e)
+    const mode = await host.suggestAlways()
+    if (mode !== '1') {
+      if (mode) return next(e)
+      const route = /^\s*(capture|save|record) this as a skill\b/i.test(e.text)
+        ? 'capture'
+        : /^\s*alis[,:]/i.test(e.text) ? 'discover' : undefined
+      if (!route) return next(e)
+      const hint = `Use the alis:${route} skill for this request.`
+      return next({ ...e, context: [...(e.context ?? []), hint] })
+    }
     const root = await host.root().catch(() => '')
     const timeoutMs = CLI_TIMEOUT_MS
     const payload = {

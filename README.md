@@ -18,8 +18,8 @@ Use this plugin to let Claude Code work with build environments, products, servi
 - A standing Define → Build → Deploy primer, so Claude knows the workflow, how to route requests, and to run the `alis` CLI — no trigger word required. The full primer loads inside `~/alis.build` workspaces; other directories get a compressed digest when the `alis` CLI is installed, and nothing otherwise (override with `ALIS_PRIMER=full|digest|off`)
 - When a session opens inside a `~/alis.build/<org>/build|define/…` service folder, the package id and a pointer to its definitions ⇄ implementation counterpart are injected automatically
 - Quiet, local-first discovery and capture skills: `alis:discover` fires on platform-shaped work (never on generic coding just because you are inside a workspace), probes the local catalogue in ~40ms, and loads a registry skill only on a distinctive match; catalogue metadata is refreshed quietly at session start and the plugin never installs or prunes native user skills
-- Wake phrases (`alis, …`, `capture this as a skill`) route to `alis:discover` or `alis:capture` from any directory (a `UserPromptSubmit` hook backed by `alis skills suggest --hook`)
-- A skill the Skill store ranks as a match for your request is noted beside the prompt, so Claude can load it: one skill at most, and up to three in plan mode (the same hook; needs `alis` 1.187.18 or later, and with an older `alis` only plan mode is covered). It costs each prompt most of a second and sends the prompt text to the Skill store; `ALIS_SUGGEST_ALWAYS=0` keeps it to wake phrases and plan mode. Guesses from the CLI's local word matcher are still dropped, because they named unrelated skills too often
+- By default the suggestion hook recognizes explicit wake phrases such as `alis, …` and `capture this as a skill` locally. Set `ALIS_SUGGEST_ALWAYS=0` or `off` to disable these hints too. This setting applies to suggestions only. Normal skill discovery, catalogue sync and handoff continue.
+- To enable Skill store ranking in a trusted workspace, launch `ALIS_SUGGEST_ALWAYS=1 claude` there. Every prompt in that process, including plan mode, goes to the local CLI along with the session ID, directory and permission mode. Eligible prompt text goes to the Skill store. Avoid enabling this globally or for sensitive sessions.
 - Structured CLI workflows run with the CLI's automation tier; guarded actions use Claude's native confirmation
 - In plan mode, Claude can list conversations with `alis specialist tickets` and read one with `alis specialist get`. Saving attachments with `--download` requires execution mode.
 - Function hooks (Claude Code mods): on Claude Code 2.1.287 or later, where Claude Code has the feature switched on, the permission gate, handoff lifecycle and wake-phrase routing run inside Claude Code's plugin engine instead of shell scripts, and `/alis status`, `/alis session`, `/alis credits`, `/alis feedback`, `/alis share` and `/alis handoff [alias]` are available; elsewhere the shell hooks run exactly as before
@@ -154,14 +154,7 @@ With the module active:
   `--approve` / `--session-id` / `--client-plugin` rewrites as the shell gate, computed in-process
 - the handoff lifecycle is relayed to `alis workstation handoff _hook` in-process,
   with a status line while a handoff claims the session
-- wake-phrase routing comes from the same `alis skills suggest --hook` call,
-  attached as context beside the prompt; like the shell hook, it attaches a
-  Skill store match, drops the CLI's local guesses, and shows no suggestion band.
-  Both allow that call 6 s and tell the CLI so, so the Skill store can judge
-  its best-ranked skills rather than answer from its score bar: for a planning
-  prompt (alis 1.195.13 or later), and, as an experiment, for the sessions in
-  its judge group (alis 1.198.1 or later). Those prompts take about a second
-  more; every other prompt is answered by the bar as before
+- wake phrases follow the same local defaults as the shell hook. With explicit opt-in, `alis skills suggest --hook` may take up to six seconds to return a Skill store match. Guesses based only on local word overlap are dropped.
 - `/alis status` shows the CLI version, workspace, what the module serves and the
   handoff claim without spending a model turn; `/alis handoff [alias]` runs
   `alis workstation handoff --session <this session> --json` for you (the
