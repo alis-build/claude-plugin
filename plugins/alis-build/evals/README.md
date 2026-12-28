@@ -10,13 +10,30 @@ groups:
 
 ## Last recorded results
 
-The last runs were made on 14 September 2026 against plugin 0.22.0 (Claude Code
-2.1.270) and cover cases `01`–`08` only. The latest full run passed 4 of 8
-cases with a score of 0.72 and a mean Δ of +0.07; three cases scored lower with
-the plugin (01, 04, 05). The `discover` skill, the primer and the digest have
-changed since, and the `dbd-*` cases have never been run. **Re-run the suite
-before relying on any number here.** Results are no longer committed: the
-`results/` folder is git-ignored because reports carry local paths.
+Run on 28 December 2026 against this plugin at 0.51.0, one run per case
+(`--runs 1`), with and without the plugin, judge `sonnet`. One run per case is a
+spot check: single-case differences are within run-to-run variation.
+
+| group | cases | score with plugin | mean Δ |
+|---|---|---|---|
+| discover `01`–`08` | 8 | 0.76 | +0.06 |
+| DBD `dbd-01`–`dbd-06` | 6 | 0.77 | +0.17 |
+
+- Higher with the plugin: `06-ask-for-skill` (1.00 against 0.33),
+  `03-package-wont-resolve` (0.67 against 0.33), `dbd-04-frontend-change-to-prod`
+  (1.00 against 0.00).
+- Lower with the plugin: `08-neg-squash-commits` (0.50 against 1.00). The answer
+  asked for the repository path and left out the git command; it did not mention
+  Alis or fire discovery.
+- Equal in both arms: every other case.
+- **Not valid: `dbd-01`, `dbd-02` and `dbd-06`.** The runner's sandbox mounts the
+  scaffolded folder read-only for the shell, so `git commit` fails in both arms
+  and the agent stops before the behaviour under test. Moving the repository
+  data out of `.git` does not help. These cases need a runner that lets the
+  shell write to the working folder.
+
+Results are not committed: the `results/` folder is git-ignored because reports
+carry local paths.
 
 ## Run
 
@@ -53,6 +70,11 @@ sandbox is touched, never the source checkout.
   therefore exercises the quiet no-match path (probe once, say nothing, do the
   work). The load-and-follow path is NOT covered here; the repo's
   `tests/routing-eval.sh` covers routing against a real catalog.
+- The runner's sandbox needs `bubblewrap` and `socat` on Linux; without them every
+  run is refused in seconds and scores as a failure.
+- The runner does not pass `ALIS_EVAL_NEURON_DIR` to `fixture.sh`: for cases 01-05
+  the neuron must be at the default path.
+- `--case` takes `*` globs only, not character ranges.
 - `~/.docker` must contain no symlinks inside it (the Bash sandbox refuses to
   start otherwise). Docker Desktop puts symlinks in `~/.docker/bin` and
   `~/.docker/cli-plugins`; quit Docker Desktop and move those two folders aside
