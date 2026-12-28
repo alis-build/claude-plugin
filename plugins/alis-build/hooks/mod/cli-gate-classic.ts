@@ -9,7 +9,7 @@ import type { PreToolUseResult } from 'claude-code'
 import { decide } from './cli-gate'
 import { classicState } from './classic'
 import { mergeClassic, toPreToolUseResult } from './classic-result'
-import { approvalNotes, approvedCalls } from './deploy-dialog'
+import { approvalNotes, approvedCalls, nativeQuestions } from './deploy-dialog'
 import { acceptsClientCall, clientPluginOf, observe } from './health'
 import type { Host } from './host'
 import { automationTierOf } from './tier'
@@ -43,7 +43,14 @@ export async function cliGateClassic<E extends object>(
     const note = approvalNotes.get(tool_use_id)
     if (note) decision.additionalContext = decision.additionalContext ? `${decision.additionalContext}\n${note}` : note
   }
-  if (typeof tool_use_id === 'string') approvalNotes.delete(tool_use_id)
+  // No dialog drew for this production deploy: the native prompt asks with
+  // the question the dialog would have asked.
+  const question = typeof tool_use_id === 'string' ? nativeQuestions.get(tool_use_id) : undefined
+  if (question && decision.matched && decision.decision === 'ask') decision.reason = question
+  if (typeof tool_use_id === 'string') {
+    approvalNotes.delete(tool_use_id)
+    nativeQuestions.delete(tool_use_id)
+  }
   if (decision.matched) {
     await observe(host, HEALTH_FILE, {
       permissionMode: permissionMode ?? 'unknown',

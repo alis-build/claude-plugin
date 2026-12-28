@@ -1,6 +1,7 @@
 // The permission gate for `alis …` Bash commands: a pure port of decide()
 // in the CLI's native handler (internal/pluginhooks in cli/v1/tui). Same tables, same order of checks, same answers;
 // the adapter in cli-gate-classic.ts is the only place that touches `$`.
+import { deployCallOf, deployReasonOf } from './deploy-dialog'
 import { alisCalls, literalArgv, shellJoin } from './shell'
 
 export const GUIDANCE =
@@ -194,7 +195,10 @@ export function decide(input: GateInput): GateDecision {
   const extraFlags: string[] = []
   if (guarded) {
     result.decision = 'ask'
-    result.reason = secrets ? SECRET_REASON : ASK_REASON
+    // A production deploy is named in the prompt: where the plugin's own
+    // dialog cannot draw, these words are all the person sees.
+    const deploy = secrets ? null : deployCallOf(command)
+    result.reason = secrets ? SECRET_REASON : deploy?.confirmProduction && !deploy.planOnly ? deployReasonOf(deploy) : ASK_REASON
     // Native confirmation displays this modified command. Execution then
     // satisfies the CLI's non-production confirmation once. Never add the
     // production flag: the CLI must first resolve its exact target/version.
