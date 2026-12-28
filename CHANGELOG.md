@@ -4,6 +4,19 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.51.1](https://github.com/alis-build/claude-plugin/compare/v0.51.0...v0.51.1) (2026-12-28)
+
+### Fixes
+
+#### The native prompt names a production deploy where the dialog cannot draw ([ee64060](https://github.com/alis-build/claude-plugin/commit/ee64060eb9f1b02dc4a26dd428fdbbd514b013e2))
+
+A session another client runs (the workstation client) has no render
+surface, so the named production dialog stepped aside and the person saw
+only the native prompt with a fixed sentence. The prompt now asks with the
+dialog's own question (environment names, what ships), and the gate's
+fallback words name the action, target, commit and environments from the
+command alone. The CLI's gate answers with the same words.
+
 ## [0.51.0](https://github.com/alis-build/claude-plugin/compare/v0.50.0...v0.51.0) (2026-12-28)
 
 ### Features
