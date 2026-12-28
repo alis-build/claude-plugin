@@ -4,6 +4,40 @@ What changed in each release of the Alis Build plugin for Claude Code. This
 file is generated from release tags and commit messages; do not edit it by
 hand.
 
+## [0.51.0](https://github.com/alis-build/claude-plugin/compare/v0.50.0...v0.51.0) (2026-12-28)
+
+### Features
+
+#### Production dialog for build --deploy, worktree context, a rules-first primer and alis:ship ([21ab31f](https://github.com/alis-build/claude-plugin/commit/21ab31fa541d8956ec29428be925b8b0c9ec8c45))
+
+From a review of nine Claude sessions on a workstation.
+
+- The named production dialog covers `alis build --deploy --confirm-production`,
+  shows the branch, commit and other people's commits, remembers an approval
+  for the same target and environments for 15 minutes, notifies while it
+  waits and leaves an approval note in the result. Guarded commands that are
+  not standalone are refused. Plans are not asked about.
+- Service context resolves agent worktrees to their main checkout and hints
+  when node dependencies are missing. Sub-agents get a short workspace block;
+  a resume or compaction lists the operations the session started.
+- The primer is 6 KB (from 15 KB) and the digest 2 KB (from 7 KB), rules first.
+- New skill alis:ship; frontend-preview, discover, capture and handoff tightened.
+- The alis rules reminder ignores `alis` in quotes, heredocs and patterns.
+- Read-only verbs added to the gate; `environment variables` no longer asks.
+- check-cli.sh tells an absent CLI from an old one; helper runs (ALIS_HELPER=1)
+  are skipped; the handoff relay and permission hook start no process when
+  there is nothing for them to do.
+- Six DBD eval cases added; old eval results no longer ship.
+
+#### Record the eval run and fix two DBD graders ([a4f06f9](https://github.com/alis-build/claude-plugin/commit/a4f06f9b550599912d4edcedf0244764f638cc47))
+
+The suite ran on 28 December 2026, one run per case: discover 0.76 with a
+mean delta of +0.06, DBD 0.77 with +0.17. Three DBD cases cannot be scored
+in the runner, whose sandbox keeps the shell from committing; the README
+says so, with the runner's other preconditions.
+
+The no-rebuild and no-build-started graders matched `alis logs build`.
+
 ## [0.50.0](https://github.com/alis-build/claude-plugin/compare/v0.49.4...v0.50.0) (2026-12-27)
 
 ### Fixes
