@@ -9,7 +9,7 @@ import type { PreToolUseResult } from 'claude-code'
 import { decide } from './cli-gate'
 import { classicState } from './classic'
 import { mergeClassic, toPreToolUseResult } from './classic-result'
-import { approvedCalls } from './deploy-dialog'
+import { approvalNotes, approvedCalls } from './deploy-dialog'
 import { acceptsClientCall, clientPluginOf, observe } from './health'
 import type { Host } from './host'
 import { automationTierOf } from './tier'
@@ -39,7 +39,11 @@ export async function cliGateClassic<E extends object>(
   if (decision.matched && decision.decision === 'ask' && typeof tool_use_id === 'string' && approvedCalls.delete(tool_use_id)) {
     decision.decision = 'allow'
     decision.reason = 'Confirmed by the person in the alis confirmation dialog.'
+    // What they answered and when, for the model's record of this call.
+    const note = approvalNotes.get(tool_use_id)
+    if (note) decision.additionalContext = decision.additionalContext ? `${decision.additionalContext}\n${note}` : note
   }
+  if (typeof tool_use_id === 'string') approvalNotes.delete(tool_use_id)
   if (decision.matched) {
     await observe(host, HEALTH_FILE, {
       permissionMode: permissionMode ?? 'unknown',

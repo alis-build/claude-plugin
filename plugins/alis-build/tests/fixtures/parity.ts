@@ -6845,10 +6845,10 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis environment variables alis.os --json --approve --session-id session-a",
+    "command": "alis environment variables alis.os --json --session-id session-a",
     "timeout": 120000
    }
   }
@@ -6860,10 +6860,10 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "manual",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis environment variables alis.os --json --approve --session-id session-a",
+    "command": "alis environment variables alis.os --json --session-id session-a",
     "timeout": 120000
    }
   }
@@ -6873,27 +6873,26 @@ export const PARITY: readonly ParityCase[] = [
   "mode": "auto",
   "allowed": "context doctor",
   "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
-   "updatedInput": {
-    "command": "alis environment variables alis.os --json --approve --session-id session-a",
-    "timeout": 120000
-   }
-  }
+  "python": null
  },
  {
   "command": "alis environment variables alis.os --json",
   "mode": "auto",
   "allowed": "context doctor",
   "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis environment variables alis.os --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis environment variables alis.os --json --approve --session-id session-a",
+    "command": "alis environment variables alis.os --json --session-id session-a",
     "timeout": 120000
    }
   }
@@ -6902,22 +6901,15 @@ export const PARITY: readonly ParityCase[] = [
   "command": "alis environment variables alis.os --json",
   "mode": "plan",
   "allowed": "",
-  "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
-  }
- },
- {
-  "command": "alis environment variables alis.os --json",
-  "mode": "plan",
-  "allowed": "",
   "tier": "manual",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis environment variables alis.os --json --session-id session-a",
+    "timeout": 120000
+   }
   }
  },
  {
@@ -6925,22 +6917,14 @@ export const PARITY: readonly ParityCase[] = [
   "mode": "plan",
   "allowed": "context doctor",
   "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
-  }
+  "python": null
  },
  {
   "command": "alis environment variables alis.os --json",
   "mode": "plan",
   "allowed": "context doctor",
   "tier": "manual",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
-  }
+  "python": null
  },
  {
   "command": "alis environment variables alis.os --json",
@@ -6949,10 +6933,10 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis environment variables alis.os --json --approve --session-id session-a",
+    "command": "alis environment variables alis.os --json --session-id session-a",
     "timeout": 120000
    }
   }
@@ -6964,10 +6948,10 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "manual",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis environment variables alis.os --json --approve --session-id session-a",
+    "command": "alis environment variables alis.os --json --session-id session-a",
     "timeout": 120000
    }
   }
@@ -6977,30 +6961,14 @@ export const PARITY: readonly ParityCase[] = [
   "mode": "default",
   "allowed": "context doctor",
   "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
-   "updatedInput": {
-    "command": "alis environment variables alis.os --json --approve --session-id session-a",
-    "timeout": 120000
-   }
-  }
+  "python": null
  },
  {
   "command": "alis environment variables alis.os --json",
   "mode": "default",
   "allowed": "context doctor",
   "tier": "manual",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
-   "updatedInput": {
-    "command": "alis environment variables alis.os --json --approve --session-id session-a",
-    "timeout": 120000
-   }
-  }
+  "python": null
  },
  {
   "command": "alis env vars alis.os",
@@ -7009,10 +6977,10 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis env vars alis.os --approve --session-id session-a",
+    "command": "alis env vars alis.os --session-id session-a",
     "timeout": 120000
    }
   }
@@ -7024,10 +6992,10 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "manual",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis env vars alis.os --approve --session-id session-a",
+    "command": "alis env vars alis.os --session-id session-a",
     "timeout": 120000
    }
   }
@@ -7037,27 +7005,26 @@ export const PARITY: readonly ParityCase[] = [
   "mode": "auto",
   "allowed": "context doctor",
   "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
-   "updatedInput": {
-    "command": "alis env vars alis.os --approve --session-id session-a",
-    "timeout": 120000
-   }
-  }
+  "python": null
  },
  {
   "command": "alis env vars alis.os",
   "mode": "auto",
   "allowed": "context doctor",
   "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis env vars alis.os",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis env vars alis.os --approve --session-id session-a",
+    "command": "alis env vars alis.os --session-id session-a",
     "timeout": 120000
    }
   }
@@ -7066,22 +7033,15 @@ export const PARITY: readonly ParityCase[] = [
   "command": "alis env vars alis.os",
   "mode": "plan",
   "allowed": "",
-  "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
-  }
- },
- {
-  "command": "alis env vars alis.os",
-  "mode": "plan",
-  "allowed": "",
   "tier": "manual",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --session-id session-a",
+    "timeout": 120000
+   }
   }
  },
  {
@@ -7089,22 +7049,14 @@ export const PARITY: readonly ParityCase[] = [
   "mode": "plan",
   "allowed": "context doctor",
   "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
-  }
+  "python": null
  },
  {
   "command": "alis env vars alis.os",
   "mode": "plan",
   "allowed": "context doctor",
   "tier": "manual",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "deny",
-   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
-  }
+  "python": null
  },
  {
   "command": "alis env vars alis.os",
@@ -7113,10 +7065,10 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis env vars alis.os --approve --session-id session-a",
+    "command": "alis env vars alis.os --session-id session-a",
     "timeout": 120000
    }
   }
@@ -7128,10 +7080,10 @@ export const PARITY: readonly ParityCase[] = [
   "tier": "manual",
   "python": {
    "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
-    "command": "alis env vars alis.os --approve --session-id session-a",
+    "command": "alis env vars alis.os --session-id session-a",
     "timeout": 120000
    }
   }
@@ -7141,30 +7093,14 @@ export const PARITY: readonly ParityCase[] = [
   "mode": "default",
   "allowed": "context doctor",
   "tier": "",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
-   "updatedInput": {
-    "command": "alis env vars alis.os --approve --session-id session-a",
-    "timeout": 120000
-   }
-  }
+  "python": null
  },
  {
   "command": "alis env vars alis.os",
   "mode": "default",
   "allowed": "context doctor",
   "tier": "manual",
-  "python": {
-   "hookEventName": "PreToolUse",
-   "permissionDecision": "ask",
-   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
-   "updatedInput": {
-    "command": "alis env vars alis.os --approve --session-id session-a",
-    "timeout": 120000
-   }
-  }
+  "python": null
  },
  {
   "command": "alis environment variables alis.os --reveal -e production --json",
@@ -11211,6 +11147,3970 @@ export const PARITY: readonly ParityCase[] = [
    "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
    "updatedInput": {
     "command": "alis support get --cwd -- tickets/1 --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -n \"alis preview\" README.md",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -rn \"alis run\\|alis preview\" cli/v1/docs",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "grep -c \"alis build\" README.md && git log --oneline -3",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "python3 - <<EOF\nprint(\"alis deploy x --confirm-production\")\nEOF",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "echo 'alis deploy x --confirm-production'",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "git log --oneline -3 && alis build --help",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis docs output | head -40",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "cd /tmp && alis deploy example.app.api.v1 -e prod --confirm-production --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 --confirm-production --json 2>&1 | tail -5",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis deploy example.app.api.v1 --confirm-production",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "command alis environment variables alis.os --reveal",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "/usr/local/bin/alis blocks uninstall blocks/example",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "echo \"$(alis environment destroy dev --json)\"",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "bash -c 'alis environment unset dev KEY'",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "ALIS_X=1 alis build example.app.api.v1 --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "cd /tmp && alis environment variables alis.os --json | head",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "additionalContext": "Run one standalone alis command and read its complete JSON result. Use alis --cwd /absolute/workspace/path instead of cd &&. Keep stderr progress separate; no head/tail, pipes, redirects or sleep loops. A Claude background-task ID is not an Alis operation ID."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Your Alis automation tier is manual, so the CLI needs approval for this action. Confirm this exact Alis action and its target; the plugin adds --approve.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Your Alis automation tier is manual, so the CLI needs approval for this action. Confirm this exact Alis action and its target; the plugin adds --approve.",
+   "updatedInput": {
+    "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis build example.app.api.v1 --deploy -e prod --plan-only --confirm-production --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Your Alis automation tier is manual, so the CLI needs approval for this action. Confirm this exact Alis action and its target; the plugin adds --approve.",
+   "updatedInput": {
+    "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "Your Alis automation tier is manual, so the CLI needs approval for this action. Confirm this exact Alis action and its target; the plugin adds --approve.",
+   "updatedInput": {
+    "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis deploy example.app.api.v1 -e prod --plan-only --confirm-production --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --port 5173 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --port 5173 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --port 5173 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --port 5173 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --port 5173 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis preview --port 5173 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview --port 5173 --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview report.html --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis preview --static ./site --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis skills preview deploy-notes --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis skills preview deploy-notes --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis skills preview deploy-notes --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis skills preview deploy-notes --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis skills preview deploy-notes --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis skills preview deploy-notes --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis skills preview deploy-notes --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis friction list cli/build --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis friction list cli/build --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis friction list cli/build --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis friction list cli/build --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis friction list cli/build --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis friction list cli/build --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis friction list cli/build --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis friction report cli/build broken --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis brief --days 5 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis brief --days 5 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis brief --days 5 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis brief --days 5 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis brief --days 5 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis brief --days 5 --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis brief --days 5 --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup check new-id --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup check new-id --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup check new-id --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup check new-id --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup check new-id --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup check new-id --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis org setup check new-id --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup list --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup list --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup list --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup list --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup list --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis org setup list --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis org setup list --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse"
+  }
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis org setup create --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis environment variables alis.os -e production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis environment variables alis.os -e production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis environment variables alis.os -e production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis environment variables alis.os -e production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis environment variables alis.os -e production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "allow",
+   "permissionDecisionReason": "Alis structured CLI workflow; CLI automation and production gates remain in force.",
+   "updatedInput": {
+    "command": "alis environment variables alis.os -e production --json --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": null
+ },
+ {
+  "command": "alis environment variables alis.os -e production --json",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": null
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --name KEY --reveal --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "auto",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --name KEY --reveal --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --name KEY --reveal --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "auto",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --name KEY --reveal --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "plan",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "plan",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "deny",
+   "permissionDecisionReason": "This Alis action changes state. Finish the plan and obtain execution approval first."
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "default",
+  "allowed": "",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --name KEY --reveal --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "default",
+  "allowed": "",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --name KEY --reveal --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --name KEY --reveal --approve --session-id session-a",
+    "timeout": 120000
+   }
+  }
+ },
+ {
+  "command": "alis env vars alis.os --name KEY --reveal",
+  "mode": "default",
+  "allowed": "context doctor",
+  "tier": "manual",
+  "python": {
+   "hookEventName": "PreToolUse",
+   "permissionDecision": "ask",
+   "permissionDecisionReason": "This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.",
+   "updatedInput": {
+    "command": "alis env vars alis.os --name KEY --reveal --approve --session-id session-a",
     "timeout": 120000
    }
   }

@@ -101,6 +101,16 @@ describe('suggest', () => {
     }
   })
 
+  test('a helper session of the alis CLI gets no hint and its prompt goes nowhere', async () => {
+    for (const mode of [undefined, '1']) {
+      const host = fakeHost({ env: { HOME: '/h', ALIS_HELPER: '1', ...(mode ? { ALIS_SUGGEST_ALWAYS: mode } : {}) } })
+      let seen: unknown
+      await suggestSkills(host, { text: 'alis, deploy this' } as never, async e => ((seen = e), {}))
+      expect(seen).toEqual({ text: 'alis, deploy this' })
+      expect(host.runs).toEqual([])
+    }
+  })
+
   test('an empty answer, a failing CLI or a missing CLI leave the prompt untouched', async () => {
     const cases = [
       () => ({ exitCode: 0, stdout: '', stderr: '' }),

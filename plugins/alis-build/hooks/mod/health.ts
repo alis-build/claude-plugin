@@ -1,5 +1,5 @@
-// Local hook observations for `alis doctor`, the same record hooks/health.py
-// writes: no command text, transcript or credentials. Best effort, never
+// Local hook observations for `alis doctor`, the same record the CLI's native hooks write
+// (internal/pluginhooks): no command text, transcript or credentials. Best effort, never
 // throws; a hook that could not observe still answers.
 import type { Host } from './host'
 import { PLUGIN_VERSION } from './meta'

@@ -15,11 +15,15 @@ Use this plugin to let Claude Code work with build environments, products, servi
 
 ## What You Get
 
-- A standing Define → Build → Deploy primer, so Claude knows the workflow, how to route requests, and to run the `alis` CLI — no trigger word required. The full primer loads inside `~/alis.build` workspaces; other directories get a compressed digest when the `alis` CLI is installed, and nothing otherwise (override with `ALIS_PRIMER=full|digest|off`)
-- When a session opens inside a `~/alis.build/<org>/build|define/…` service folder, the package id and a pointer to its definitions ⇄ implementation counterpart are injected automatically
+- A standing Define → Build → Deploy primer, so Claude knows the workflow, how to route requests, and to run the `alis` CLI — no trigger word required. The primer (about 6 KB) holds the rules that change behaviour: one standalone `alis` command per call, build from a pushed commit pinned with `--branch`/`--commit`, wait on operations, production approval, dependency setup and what to read first when a build fails. Reference material (conversations, Ideate, artifacts, friction) is one-line pointers to `alis docs`. It loads inside `~/alis.build` workspaces; other directories get a digest (about 2 KB) when the `alis` CLI is installed, and nothing otherwise (override with `ALIS_PRIMER=full|digest|off`)
+- When a session opens inside a `~/alis.build/<org>/build|define/…` service folder, the package id and a pointer to its definitions ⇄ implementation counterpart are injected automatically. An agent worktree under `~/alis.build/worktrees/` gets the same pointer, with the note that its branch is not on origin, so a build needs `--branch` and `--commit`
 - Quiet, local-first discovery and capture skills: `alis:discover` fires on platform-shaped work (never on generic coding just because you are inside a workspace), probes the local catalogue in ~40ms, and loads a registry skill only on a distinctive match; catalogue metadata is refreshed quietly at session start and the plugin never installs or prunes native user skills
 - By default the suggestion hook recognizes explicit wake phrases such as `alis, …` and `capture this as a skill` locally. Set `ALIS_SUGGEST_ALWAYS=0` or `off` to disable these hints too. This setting applies to suggestions only. Normal skill discovery, catalogue sync and handoff continue.
 - To enable Skill store ranking in a trusted workspace, launch `ALIS_SUGGEST_ALWAYS=1 claude` there. Every prompt in that process, including plan mode, goes to the local CLI along with the session ID, directory and permission mode. Eligible prompt text goes to the Skill store. Avoid enabling this globally or for sensitive sessions.
+- Sub-agents get a four-line workspace block (product, package, paths, how to call `alis`) from a `SubagentStart` hook rather than the primer.
+- After a resume or compaction, the digest is followed by the Alis operations this session started, read from the local operations record.
+- `ALIS_HELPER=1` marks a helper run the `alis` CLI starts itself (skill clarify, judging). The primer, service context, suggestions, skill sync and handoff relay skip it; the permission gate and secret masking stay on.
+- The handoff relay skips tool events of a session already recorded as running and without a claim, so an ordinary tool call starts no extra process. Set `ALIS_HANDOFF_EVERY_EVENT=1` to relay every event.
 - Structured CLI workflows run with the CLI's automation tier; guarded actions use Claude's native confirmation
 - In plan mode, Claude can list conversations with `alis specialist tickets` and read one with `alis specialist get`. Saving attachments with `--download` requires execution mode.
 - Function hooks (Claude Code mods): on Claude Code 2.1.287 or later, where Claude Code has the feature switched on, the permission gate, handoff lifecycle and wake-phrase routing run inside Claude Code's plugin engine instead of shell scripts, and `/alis status`, `/alis session`, `/alis credits`, `/alis feedback`, `/alis share` and `/alis handoff [alias]` are available; elsewhere the shell hooks run exactly as before
@@ -159,7 +163,8 @@ With the module active:
   handoff claim without spending a model turn; `/alis handoff [alias]` runs
   `alis workstation handoff --session <this session> --json` for you (the
   command runs without a permission dialog because you typed it)
-- a Bash call that runs `alis deploy … --confirm-production` first asks you in
+- a Bash call that runs `alis deploy … --confirm-production` or
+  `alis build … --deploy … --confirm-production` first asks you in
   Claude Code's own question dialog, naming the target, version and each
   environment with its production flag; **Approve** lets it run and stands in for
   the native permission prompt on that call, **Abort** or dismissing refuses it.
@@ -217,6 +222,15 @@ the engine still marks the API as subject to change between releases.
 
 ## Skills
 
+### Ship a change
+
+The `ship` skill covers "commit, push to master and deploy": it lists the
+product's environments, rebases onto the environment's allowed branch, pushes,
+tells you which commits from other people will ship, builds from the pushed
+commit with `--deploy`, waits on the operation and reports the version and
+whether the change was seen in a browser. It adds `--confirm-production` only
+when you named production, and the production dialog still asks you.
+
 ### See the frontend
 
 The `frontend-preview` skill shows a service's web frontend in the browser
@@ -225,7 +239,9 @@ for the address, then opens it with Claude in Chrome or a Playwright MCP to
 snapshot, click, fill and read the console in your own browser. Nothing is
 installed or launched by the CLI. On a workstation the shell's Preview pane
 shows the browser the agent drives, and its Annotate button sends Claude the
-element to change.
+element to change. Claude also uses it on its own to check a UI change before a
+deploy, at phone and tablet width when the change is responsive, and through the
+`alis-preview` tools when the page needs your sign-in.
 
 ### Resume on my workstation
 
@@ -253,7 +269,7 @@ The handoff command follows Claude's normal permission handling.
 
 ### Discovery and capture
 
-Discovery is skill-native: describe platform-shaped work in your own words and the `alis:discover` skill routes it — local catalogue probe first, registry skill loaded only on a distinctive match, silence otherwise. Say "capture this as a skill" after solving something new and `alis:capture` saves it for your team. Captured descriptions open with the outcome in 25 words or fewer, explain the work, and finish with quoted trigger phrases. If you installed or changed the plugin inside an already-running Claude Code session, run `/reload-plugins`.
+Discovery is skill-native: describe platform-shaped work in your own words and the `alis:discover` skill routes it — local catalogue probe first, registry skill loaded only on a distinctive match, silence otherwise. Say "capture this as a skill" after solving something new and `alis:capture` saves it for your team; Claude offers it once after a multi-step release done by hand. A direct Define, Build, Deploy or packages command on a known target runs the CLI with no discovery. Captured descriptions open with the outcome in 25 words or fewer, explain the work, and finish with quoted trigger phrases. If you installed or changed the plugin inside an already-running Claude Code session, run `/reload-plugins`.
 
 ## Troubleshooting
 
@@ -339,8 +355,8 @@ stdin. Scores inspect actual tool events, including `skills suggest`; quiet no-m
 results are valid. Failures, denials, missing final results and incomplete case counts
 fail evaluation. Response text mentioning discovery is not tool-use evidence.
 
-Uplift evaluation of the `discover` skill (with-plugin vs without-plugin Δ) lives in
-`plugins/alis-build/evals/`. From `plugins/alis-build/`:
+Uplift evaluation (with-plugin vs without-plugin Δ) of the `discover` skill and of
+build and deploy behaviour lives in `plugins/alis-build/evals/`. For the discover cases, From `plugins/alis-build/`:
 
 ```sh
 claude plugin eval . --ablation with-without --scaffold --judge-model sonnet --allow-tools "Bash(alis skills *)" -j 4 --no-publish

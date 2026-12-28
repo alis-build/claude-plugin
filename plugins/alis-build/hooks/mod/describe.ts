@@ -14,6 +14,7 @@ export const BASH_GUIDANCE = [
   'command: stdout is one JSON object, stderr is progress. Do not poll with sleep',
   'loops; block with `alis operations wait <op> --json`. A Claude background-task',
   'id is not an Alis operation id.',
+  'Guarded commands (--confirm-production, --reveal, destroy, unset) are refused unless standalone.',
 ].join('\n')
 
 /** The Bash description with the alis rules appended, or as received without the CLI. */

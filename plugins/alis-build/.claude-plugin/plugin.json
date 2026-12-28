@@ -1,6 +1,6 @@
 {
   "name": "alis",
-  "version": "0.50.0",
+  "version": "0.51.0",
   "description": "Connect Claude Code to AlisX through the alis CLI and workspace context.",
   "author": {
     "name": "AlisX"

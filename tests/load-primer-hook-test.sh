@@ -50,6 +50,10 @@ expect "outside workspace without CLI" none \
   "$(run_hook "$plain" '{"source":"startup"}' "$test_dir/emptybin")"
 expect "ALIS_PRIMER=off in workspace" none \
   "$(run_hook "$workspace" '{"source":"startup"}' "$test_dir/emptybin" "ALIS_PRIMER=off")"
+expect "ALIS_HELPER=1 in workspace" none \
+  "$(run_hook "$workspace" '{"source":"startup"}' "$test_dir/bin" "ALIS_HELPER=1")"
+expect "payload cwd outside the project dir's workspace" digest \
+  "$(run_hook "$workspace" "{\"source\":\"startup\",\"cwd\":\"$plain\"}" "$test_dir/bin")"
 expect "ALIS_PRIMER=full outside" full \
   "$(run_hook "$plain" '{"source":"startup"}' "$test_dir/emptybin" "ALIS_PRIMER=full")"
 expect "ALIS_PRIMER=digest in workspace" digest \

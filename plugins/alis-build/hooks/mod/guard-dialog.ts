@@ -1,6 +1,7 @@
 // The confirmation for the guarded alis commands that are hard to undo or
 // print secrets: an uninstall, an environment destroy or unset, a reveal,
-// and (deploy-dialog.ts) a production deploy. The permission gate answers
+// and (deploy-dialog.ts) a production deploy, `alis build --deploy`
+// included. The permission gate answers
 // "ask" for these, but that goes to Claude Code's permission prompt, which
 // a session mode such as auto may answer on its own; so the module asks the
 // person in the engine's own dialog first, in every mode. Approve stands in
@@ -16,7 +17,7 @@
 // Claude to ask in chat when the request was only implied.
 import { classicState } from './classic'
 import { commandPath, decide, MANUAL_REASON, SECRET_REASON } from './cli-gate'
-import { approvedCalls, ASK_OPTIONS, confirmDeploy, deployCallOf } from './deploy-dialog'
+import { announceWaiting, approveCall, ASK_OPTIONS, clockOf, confirmDeploy, deployCallOf } from './deploy-dialog'
 import type { Host } from './host'
 import { literalArgv } from './shell'
 import { automationTierOf } from './tier'
@@ -68,14 +69,18 @@ export async function confirmGuarded<E extends object, R>(
   if (!secrets && !manual && !isDestructive(command)) return next(e)
   if (!(await host.surface().catch(() => null))) return next(e)
 
+  // The person may be away: say that a confirmation is waiting, and again later.
+  const stop = announceWaiting(host, 'Waiting for you: Claude wants to run an alis command that needs your confirmation.')
   let answer: string
   try {
     answer = await host.ask(guardQuestionOf(command, secrets, manual), { options: ASK_OPTIONS, header: 'AlisX' })
   } catch (error) {
     host.debug(`guard: the confirmation was dismissed: ${String(error)}`)
-    return { deny: REFUSE_REASON }
+    answer = ''
+  } finally {
+    stop()
   }
-  if (answer !== 'Approve') return { deny: REFUSE_REASON }
-  if (typeof tool_use_id === 'string') approvedCalls.add(tool_use_id)
+  if (answer !== 'Approve') return { deny: `${REFUSE_REASON} (Refused at ${clockOf(Date.now())}.)` }
+  approveCall(tool_use_id, `This alis command was approved by the person in the Alis dialog at ${clockOf(Date.now())}.`)
   return next(e)
 }

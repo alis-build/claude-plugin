@@ -8,9 +8,17 @@ description: >-
   have a skill for this". Also offer it (at most once per session, one line,
   drop it immediately if declined) after completing multi-step Alis Build work
   that required figuring out non-obvious steps AND no existing skill covered
-  it. Never offer when an existing skill was loaded and followed for the task.
+  it, including a multi-step release done by hand (images, pins, several
+  deploys in order) that no skill covered. Never offer when an existing skill
+  was loaded and followed for the task.
 allowed-tools:
-  - "Bash(alis skills *)"
+  - "Bash(alis skills search *)"
+  - "Bash(alis skills load *)"
+  - "Bash(alis skills preview *)"
+  - "Bash(alis skills capture *)"
+  - "Bash(alis skills create *)"
+  - "Bash(alis skills open *)"
+  - "Bash(alis skills workspace *)"
 ---
 
 # Capture — save just-completed work as a team skill
@@ -69,7 +77,8 @@ doing the steps by hand": generalise the steps, not the session.
    `~/.alis/skills/workspaces/<id>/` and can be continued later via
    `alis skills open <id>` or the TUI walkthrough.
 
-7. **Publish only on explicit approval**:
+7. **Publish only on explicit approval**, and expect a permission prompt:
+   publishing, evaluating and sharing are not pre-approved by this skill.
 
    `alis skills publish <id>`
 

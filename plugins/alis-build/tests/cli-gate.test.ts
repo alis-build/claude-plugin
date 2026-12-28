@@ -1,7 +1,7 @@
 import { describe, expect, test, tier } from 'claude-code/testing'
 
-import { BARE_REASON, commandPath, decide, GUIDANCE, SECRET_REASON } from '../hooks/mod/cli-gate'
-import { shlexSplit } from '../hooks/mod/shell'
+import { BARE_REASON, commandPath, decide, GUIDANCE, SECRET_REASON, STANDALONE_DENY } from '../hooks/mod/cli-gate'
+import { alisCalls, shlexSplit } from '../hooks/mod/shell'
 
 tier('user')
 
@@ -77,13 +77,10 @@ describe('cli-gate', () => {
     }
   })
 
-  test('secret-printing environment commands ask', () => {
-    // CLI >= 1.146.1 reveals values only behind --reveal; older CLIs print
-    // them from the bare command, so both shapes ask, and the reason says why.
+  test('revealing or writing environment values asks; listing the masked names is a read', () => {
     for (const cmd of [
-      'alis environment variables alis.os --json',
-      'alis env vars alis.os',
       'alis environment variables alis.os --reveal -e production --json',
+      'alis env vars alis.os --name KEY --reveal',
       'alis environment refresh alis.os',
       'alis environment refresh alis.os --output .env',
       'alis environment refresh alis.os --reveal',
@@ -97,6 +94,109 @@ describe('cli-gate', () => {
     }
     expect(decision('alis environment variables alis.os --reveal', 'plan')).toMatchObject({ decision: 'deny' })
     expect(decision('alis environment list alis.os --json')).toMatchObject({ decision: 'allow' })
+    // `variables` masks every value unless --reveal: names only, plan mode included.
+    for (const mode of ['auto', 'default', 'plan']) {
+      for (const cmd of ['alis environment variables alis.os --json', 'alis env vars alis.os', 'alis env vars alis.os -e prod --name KEY']) {
+        expect(decision(cmd, mode)).toMatchObject({ matched: true, decision: 'allow' })
+      }
+    }
+  })
+
+  // Mirrors the CLI's shellscan_test.go: the two scans answer alike.
+  test('alisCalls finds invocations, however wrapped, and never a mention', () => {
+    const cases: [string, string[][]][] = [
+      ['grep -n "alis preview" README.md', []],
+      ['grep -rn "alis run\\|alis preview" cli/v1/docs', []],
+      ["cat >> preview.go <<'EOF'\n// alis preview report.html\nEOF", []],
+      ['cat <<-EOF\n\talis deploy x --confirm-production\n\tEOF\nls', []],
+      ['grep -c "alis build" README.md && git log --oneline -3', []],
+      ['echo alis build', []],
+      ["echo 'alis deploy x' # alis deploy y", []],
+      ['git commit -m "fix: alis build" > /tmp/alis', []],
+      ['sudo grep alis file', []],
+      ['alis build', [['alis', 'build']]],
+      ['cd /tmp && alis build x 2>&1 | tail -5', [['alis', 'build', 'x']]],
+      ['A=1 B=2 alis deploy x', [['alis', 'deploy', 'x']]],
+      ['env A=1 alis deploy x', [['alis', 'deploy', 'x']]],
+      ['command alis deploy x', [['alis', 'deploy', 'x']]],
+      ['timeout 30 /usr/local/bin/alis deploy x', [['alis', 'deploy', 'x']]],
+      ['echo "$(alis whoami --json)"', [['alis', 'whoami', '--json']]],
+      ['echo `alis whoami`', [['alis', 'whoami']]],
+      ["bash -lc 'cd x && alis deploy y --confirm-production'", [['alis', 'deploy', 'y', '--confirm-production']]],
+      ['echo x | xargs -I {} alis ask {}', [['alis', 'ask', '{}']]],
+      ["ls\nalis docs; alis build 'a b'", [['alis', 'docs'], ['alis', 'build', 'a b']]],
+      ['cat <<EOF\ntext\nEOF\nalis build', [['alis', 'build']]],
+      ['if true; then alis build; fi', [['alis', 'build']]],
+      ['(alis build) &> /tmp/out', [['alis', 'build']]],
+    ]
+    for (const [command, want] of cases) expect([command, alisCalls(command)]).toEqual([command, want])
+  })
+
+  test('the reminder is for real calls only: not for a mention, and not for help or docs', () => {
+    // The three commands one session was reminded about, none of which ran alis.
+    for (const cmd of [
+      'grep -n "alis run\\|alis preview" cli/v1/tui/README.md',
+      "cat >> preview.go <<'EOF'\n\tLong: `alis preview report.html`,\nEOF",
+      'grep -n "alis build" README.md',
+    ]) {
+      expect(decision(cmd)).toEqual({ matched: false })
+    }
+    for (const cmd of ['git log --oneline -3 && alis build --help', 'alis docs output | head -40', 'alis --help | head']) {
+      expect(decision(cmd)).toEqual({ matched: true })
+    }
+    expect(decision('VAR=1 alis build x --json')).toEqual({ matched: true, additionalContext: GUIDANCE })
+  })
+
+  test('a guarded command wrapped in other shell syntax is refused, in every mode', () => {
+    for (const cmd of [
+      'cd /x && alis deploy a.b.c.v1 -e prod --confirm-production --json',
+      'alis build a.b.c.v1 --deploy -e prod --confirm-production 2>&1 | tail',
+      'ALIS_X=1 alis deploy a.b.c.v1 --confirm-production',
+      'command alis environment variables a.b --reveal',
+      '/usr/local/bin/alis blocks uninstall blocks/x',
+      'echo "$(alis environment destroy dev)"',
+      "bash -c 'alis environment unset dev KEY'",
+      'cd /x && alis environment refresh a.b --output .env',
+      'cd /x && alis build a.b.c.v1 --approve',
+    ]) {
+      for (const mode of ['auto', 'default', 'plan', 'bypassPermissions']) {
+        expect([cmd, decision(cmd, mode)]).toEqual([cmd, { matched: true, decision: 'deny', reason: STANDALONE_DENY }])
+      }
+    }
+    expect(STANDALONE_DENY).toContain('one standalone alis command')
+    // A wrapped plan, a wrapped read of names and wrapped help are not guarded.
+    for (const cmd of ['cd /x && alis deploy a.b.c.v1 -e prod --plan-only --confirm-production', 'cd /x && alis environment variables a.b --json', 'cd /x && alis environment destroy --help']) {
+      expect(decision(cmd)).not.toMatchObject({ decision: expect.any(String) })
+    }
+  })
+
+  test('the reads the plugin recommends are allowed, plan mode included; their writing siblings are not', () => {
+    for (const mode of ['auto', 'default', 'plan']) {
+      for (const cmd of [
+        'alis preview --json', 'alis preview a.b.c.v1 --port 5173 --json', 'alis preview --url http://localhost:5173/x.html --json',
+        'alis skills preview deploy-notes --json', 'alis friction list cli/build --json', 'alis brief --days 5 --json',
+        'alis org setup check new-id --json', 'alis org setup view setups/1 --json', 'alis org setup wait setups/1 --json', 'alis org setup list --json',
+      ]) {
+        expect([cmd, mode, decision(cmd, mode)]).toMatchObject([cmd, mode, { matched: true, decision: 'allow' }])
+      }
+    }
+    // An HTML file or --static serves a page; a report or a publish writes.
+    for (const cmd of ['alis preview report.html --json', 'alis preview --static ./site', 'alis friction report cli/build x', 'alis skills publish x', 'alis org setup create --json']) {
+      expect(decision(cmd, 'default')).not.toMatchObject({ decision: 'allow' })
+      expect(decision(cmd, 'plan')).toMatchObject({ decision: 'deny' })
+    }
+  })
+
+  test('a plan confirms nothing: --plan-only with --confirm-production runs like any deploy, and without it still asks', () => {
+    for (const cmd of ['alis deploy a.b.c.v1 -e prod --plan-only --confirm-production --json', 'alis build a.b.c.v1 --deploy -e prod --plan-only --confirm-production --json']) {
+      const result = decision(cmd)
+      expect(result).toMatchObject({ matched: true, decision: 'allow' })
+      if (!result.matched) throw new Error('unreachable')
+      expect(result.updatedInput?.['command']).not.toContain('--approve')
+      expect(decision(cmd, 'plan')).toMatchObject({ decision: 'deny' })
+    }
+    expect(decision('alis build a.b.c.v1 --deploy -e prod --confirm-production --json')).toMatchObject({ decision: 'ask' })
+    expect(decision('alis deploy a.b.c.v1 -e prod --plan-only --approve')).toMatchObject({ decision: 'ask' })
   })
 
   test('Ideate reads and compatibility names stay read-only', () => {

@@ -16,7 +16,7 @@ import { HANDOFF_EVENTS, handoffHook } from './handoff'
 import type { Host } from './host'
 import { isSessionId, pruneMarkers, writeMarker } from './markers'
 import { secretsAnswer } from './secrets'
-import { primerContext, serviceContext, syncSkills } from './session-context'
+import { liveState, primerContext, serviceContext, syncSkills } from './session-context'
 import { COVERS, tagClassic } from './tag'
 
 export { MARKER_DIR, markerPath } from './markers'
@@ -45,14 +45,18 @@ export async function passClassic<E extends object, R extends object>(
     if (event === 'classic.SessionStart') void pruneMarkers(host)
   }
   const eventName = event.startsWith('classic.') ? event.slice('classic.'.length) : event
-  let mine: Record<string, unknown> = COVERS.includes('handoff') && HANDOFF_EVENTS.has(eventName) ? await handoffHook(host, eventName, e) : {}
-  if (eventName === 'SessionStart') mine = { ...mine, ...(await sessionStartAnswer(host, p)) }
+  // A helper session the alis CLI starts for itself (ALIS_HELPER=1, skill
+  // clarify and the like) is not registered for handoff and gets no context;
+  // the shell hooks end on the same variable.
+  const helper = await host.isHelper().catch(() => false)
+  let mine: Record<string, unknown> = !helper && COVERS.includes('handoff') && HANDOFF_EVENTS.has(eventName) ? await handoffHook(host, eventName, e) : {}
+  if (eventName === 'SessionStart' && !helper) mine = { ...mine, ...(await sessionStartAnswer(host, p)) }
   if (eventName === 'PostToolUse' && COVERS.includes('secrets')) mine = mergeClassic(mine, await secretsAnswer(host, e))
   const below = await next(event === 'classic.PreToolUse' ? e : tagClassic(e))
   return Object.keys(mine).length === 0 ? below : mergeClassic(below, mine)
 }
 
-/** The primer and service pointer as additionalContext; the catalog sync runs off the critical path. */
+/** The primer (with the session's operations after a resume or compaction) and service pointer as additionalContext; the catalog sync runs off the critical path. */
 async function sessionStartAnswer(host: Host, p: Record<string, unknown>): Promise<{ additionalContext?: string[] }> {
   const cwd = typeof p['cwd'] === 'string' ? p['cwd'] : await host.cwd().catch(() => '')
   const source = typeof p['source'] === 'string' ? p['source'] : 'startup'
@@ -60,7 +64,12 @@ async function sessionStartAnswer(host: Host, p: Record<string, unknown>): Promi
   const blocks: string[] = []
   if (COVERS.includes('primer')) {
     const primer = await primerContext(host, cwd, source).catch(error => (host.debug(`primer: ${String(error)}`), null))
-    if (primer) blocks.push(primer)
+    if (primer) {
+      blocks.push(primer)
+      // After the refresher: the operations this session started (see liveState).
+      const live = await liveState(host, source, p['transcript_path'])
+      if (live) blocks.push(live)
+    }
   }
   if (COVERS.includes('service')) {
     const service = await serviceContext(host, cwd).catch(error => (host.debug(`service: ${String(error)}`), null))

@@ -22,9 +22,9 @@ versions and pull requests work.
 | --- | --- |
 | `.claude-plugin/marketplace.json` | The marketplace entry installers resolve |
 | `plugins/alis-build/.claude-plugin/plugin.json` | The plugin manifest |
-| `plugins/alis-build/hooks/*.sh`, `*.py`, `hooks.json` | Shell hooks (every Claude Code version) |
+| `plugins/alis-build/hooks/*.sh`, `hooks.json` | Shell hooks (every Claude Code version) |
 | `plugins/alis-build/hooks/mod.ts`, `hooks/mod/` | Function-hooks module (Claude Code 2.1.287+) |
-| `plugins/alis-build/skills/` | `discover`, `capture`, `handoff`, `frontend-preview` |
+| `plugins/alis-build/skills/` | `discover`, `capture`, `handoff`, `frontend-preview`, `ship` |
 | `plugins/alis-build/context/` | The DBD primer and digest injected at session start |
 | `plugins/alis-build/tests/` | Module tests (`claude plugin test`) |
 | `plugins/alis-build/evals/` | Uplift evals for the `discover` skill |

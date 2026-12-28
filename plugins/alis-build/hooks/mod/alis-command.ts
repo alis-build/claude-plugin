@@ -59,12 +59,12 @@ async function status(host: Host): Promise<string> {
     host.home(),
     readCredits(host),
   ])
-  const workspace = workspaceOf(cwd)
+  const workspace = await resolveWorkspace(host, cwd)
   const claimed = home && sid ? await host.exists(`${home}/.alis/handoff-sessions/${sid}.claim`).catch(() => false) : false
   return [
     'status: ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC',
     `cli: ${version ? `v${version}` : 'not found on PATH'}`,
-    `workspace: ${workspace ? `${workspace.org} ${workspace.side} ${workspace.relpath}${workspace.pkg ? ` (${workspace.pkg})` : ''}` : 'none (not inside alis.build)'}`,
+    `workspace: ${workspace ? `${workspace.org} ${workspace.side} ${workspace.relpath}${workspace.pkg ? ` (${workspace.pkg})` : ''}${workspace.worktree ? `, worktree of ${workspace.worktree.main}` : ''}` : 'none (not inside alis.build)'}`,
     `plugin: v${PLUGIN_VERSION}, function hooks serving ${COVERS.join(', ')}`,
     ...(usedSkills().length > 0 ? [`skills: ${usedSkills().map(skill => skill.name).join(', ')}`] : []),
     ...(credits ? [`credits: ${balanceOf(credits)}`] : []),
@@ -108,13 +108,29 @@ function summarize(text: string): string | undefined {
   return trimmed.split('\n').at(-1)?.slice(0, 300)
 }
 
-export type Workspace = { root: string; org: string; side: 'build' | 'define'; relpath: string; pkg: string | null }
+export type Workspace = {
+  root: string
+  org: string
+  side: 'build' | 'define'
+  /** <product>/<path…> up to the version folder. */
+  relpath: string
+  pkg: string | null
+  /** <org>.<product>. */
+  product: string
+  /** The implementation folder; in a worktree, the worktree's own. */
+  buildDir: string
+  /** The definitions folder; in a worktree, the worktree's own when it holds the service. */
+  defineDir: string
+  /** Set when the session runs in a linked git worktree of the workspace checkout. */
+  worktree?: { top: string; main: string; branch: string }
+}
 
 /**
  * The workspace a directory is in, by the alis.build layout
- * (inject-service-context.sh): build = <root>/alis.build/<org>/build/<path…>,
- * define = <root>/alis.build/<org>/define/<org>/<path…>, package id
- * <org>.<path with / as .> up to the version segment.
+ * (hooks/lib-workspace.sh): build = <root>/alis.build/<org>/build/<product>/<path…>,
+ * define = <root>/alis.build/<org>/define/<org>/<product>/<path…>, package id
+ * <org>.<path with / as .> up to the version segment. The path alone: a git
+ * worktree of a workspace needs resolveWorkspace().
  */
 export function workspaceOf(dir: string): Workspace | null {
   const at = dir.indexOf('/alis.build/')
@@ -138,5 +154,88 @@ export function workspaceOf(dir: string): Workspace | null {
     }
   }
   if (svc.length === 0) return null
-  return { root, org, side, relpath: svc.join('/'), pkg: versioned ? [org, ...svc].join('.') : null }
+  const relpath = svc.join('/')
+  return {
+    root,
+    org,
+    side,
+    relpath,
+    pkg: versioned ? [org, ...svc].join('.') : null,
+    product: `${org}.${svc[0]}`,
+    buildDir: `${root}/${org}/build/${relpath}`,
+    defineDir: `${root}/${org}/define/${org}/${relpath}`,
+  }
+}
+
+type Worktree = { top: string; main: string; branch: string; vdir: string }
+
+const GIT_TIMEOUT_MS = 3_000
+/** One `git rev-parse` per directory per session: the answer does not change under a session. */
+const worktrees = new Map<string, Promise<Worktree | null>>()
+
+/** Forgets what resolveWorkspace() learned (tests). */
+export function forgetWorktrees(): void {
+  worktrees.clear()
+}
+
+/**
+ * The linked git worktree `cwd` is in when its main checkout is a workspace
+ * checkout (an agent worktree such as ~/alis.build/worktrees/agent-<id>), with
+ * `vdir`, the same directory in the main checkout's layout. Null anywhere
+ * else, without git, and on any failure.
+ */
+function worktreeOf(host: Host, cwd: string): Promise<Worktree | null> {
+  if (!cwd.startsWith('/')) return Promise.resolve(null)
+  let known = worktrees.get(cwd)
+  if (!known) {
+    known = (async () => {
+      try {
+        const run = await host.run(['git', '-C', cwd, 'rev-parse', '--show-toplevel', '--git-common-dir', '--abbrev-ref', 'HEAD', '--show-prefix'], { timeoutMs: GIT_TIMEOUT_MS })
+        if (run.exitCode !== 0) return null
+        const [top = '', common = '', branch = '', prefix = ''] = run.stdout.split('\n')
+        // A linked worktree's common directory is absolute and is not its own .git.
+        if (!common.startsWith('/') || !common.endsWith('/.git')) return null
+        const main = common.slice(0, -'/.git'.length)
+        if (!top || main === top || !/\/alis\.build\/.+\/(build|define)(\/|$)/.test(main)) return null
+        const below = prefix.replace(/\/$/, '')
+        return { top, main, branch, vdir: below ? `${main}/${below}` : main }
+      } catch {
+        return null
+      }
+    })()
+    worktrees.set(cwd, known)
+  }
+  return known
+}
+
+/** `cwd` in the workspace layout: itself, or its place in the main checkout when it is in a worktree of one. */
+export async function workspaceDirOf(host: Host, cwd: string): Promise<string> {
+  return (await worktreeOf(host, cwd))?.vdir ?? cwd
+}
+
+/**
+ * workspaceOf() through a git worktree: the ids come from the main checkout's
+ * place in the layout, and the folders are the worktree's own, the same path
+ * below its top level and the sibling `<worktree>-define` (or the build
+ * worktree beside a `-define` one) when that holds the service.
+ */
+export async function resolveWorkspace(host: Host, cwd: string): Promise<Workspace | null> {
+  const tree = await worktreeOf(host, cwd)
+  const ws = workspaceOf(tree ? tree.vdir : cwd)
+  if (!ws || !tree) return ws
+  const here = (path: string) => (path.startsWith(`${tree.main}/`) ? tree.top + path.slice(tree.main.length) : tree.top)
+  let { buildDir, defineDir } = ws
+  if (ws.side === 'build') {
+    buildDir = here(buildDir)
+    const sibling = `${tree.top}-define/${ws.org}/${ws.relpath}`
+    if (await host.exists(sibling)) defineDir = sibling
+  } else {
+    defineDir = here(defineDir)
+    if (tree.top.endsWith('-define')) {
+      const below = ws.relpath.includes('/') ? ws.relpath.slice(ws.relpath.indexOf('/')) : ''
+      const sibling = tree.top.slice(0, -'-define'.length) + below
+      if (await host.exists(sibling)) buildDir = sibling
+    }
+  }
+  return { ...ws, buildDir, defineDir, worktree: { top: tree.top, main: tree.main, branch: tree.branch } }
 }
