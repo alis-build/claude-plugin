@@ -7,9 +7,11 @@
 // whether that commit is on the remote branch and whose commits ship with it.
 // Approve lets the call run and counts as the person's confirmation for the
 // permission gate, so the native prompt does not ask a second time; Abort
-// or a dismissed dialog refuses it. Nothing is asked where nothing draws
-// (a -p run), and a production deploy without the flag needs no question:
-// the CLI refuses it (exit 3).
+// or a dismissed dialog refuses it. Where nothing draws (a -p run, or a
+// session another client runs and shows its own cards for), the native
+// prompt is the confirmation, and it asks with this dialog's question. A
+// production deploy without the flag needs no question: the CLI refuses it
+// (exit 3).
 //
 // The person is told a confirmation is waiting (a native notification when
 // the dialog opens, and again every few minutes), since a build that ends
@@ -172,6 +174,31 @@ export function buildLabelOf(call: Pick<DeployCall, 'branch' | 'commit'>, branch
   return b ? `(latest pushed commit on ${b})` : '(latest pushed commit)'
 }
 
+/** What allowing the native prompt means, said in it: there is no dialog to say it. */
+export const NATIVE_APPROVAL = 'Allowing this command is the production approval.'
+
+/**
+ * The native prompt's words for a production deploy, read from the command
+ * alone: the action, the target, what is deployed and the environments as
+ * the command names them. The CLI's own gate answers with the same words
+ * (internal/pluginhooks), so keep the two in step.
+ */
+export function deployReasonOf(call: DeployCall): string {
+  const what = call.verb === 'build' ? 'build and deploy' : 'deploy'
+  const target = call.target ?? 'the package of the current directory'
+  const version = call.verb === 'build' ? buildLabelOf(call, null) : (call.version ?? '(latest build)')
+  const where = call.environments.length === 0 ? 'the environment the CLI picks' : `${call.environments.length > 1 ? 'environments' : 'environment'} ${call.environments.join(' and ')}`
+  return `Production deploy: ${what} ${target} ${version} to ${where}. ${NATIVE_APPROVAL} The plugin never treats a session mode as consent.`
+}
+
+/**
+ * Where no dialog draws (a session run by another client, which shows the
+ * native prompt as its own card), the question the dialog would have asked,
+ * by call: the permission gate asks with it in place of its fixed words.
+ */
+export const nativeQuestions = new Map<string, string>()
+const NATIVE_QUESTIONS_MAX = 32
+
 export type Shipping = { branch: string | null; notes: string[] }
 
 /**
@@ -273,6 +300,22 @@ export function forgetApprovals(): void {
   recentApprovals.clear()
 }
 
+/** The question for one call: its environments by name, and for a build what ships. */
+export async function deployQuestionOf(host: Host, call: DeployCall, target: string | null, now: () => number = Date.now): Promise<string> {
+  const product = target?.split('.').slice(0, 2).join('.') ?? null
+  const known = product && product.includes('.') ? await environmentsOf(host, product) : []
+  const chosen = call.environments.length > 0 ? known.filter(env => call.environments.includes(env.id)) : known.length === 1 ? known : []
+  const unresolved = call.environments.filter(id => !known.some(env => env.id === id))
+  const shipping = call.verb === 'build' ? await shippingOf(host, call, now) : null
+  return questionOf({
+    target: target ?? 'the package of the current directory',
+    version: shipping ? buildLabelOf(call, shipping.branch) : (call.version ?? '(latest build)'),
+    environments: chosen,
+    unresolved,
+    ...(shipping ? { action: 'Build and deploy', notes: shipping.notes } : {}),
+  })
+}
+
 /**
  * Runs the call through `next`, first asking the person when it carries
  * --confirm-production. Any other call, a plan, or a session without a
@@ -294,9 +337,17 @@ export async function confirmDeploy<E extends object, R>(
   const { command, tool_use_id } = e as { command?: unknown; tool_use_id?: unknown }
   const call = deployCallOf(command)
   if (!call || call.planOnly || !call.confirmProduction) return next(e)
-  if (!(await host.surface().catch(() => null))) return next(e)
-
   const target = call.target ?? (await resolveWorkspace(host, call.cwd ?? (await host.cwd().catch(() => ''))).catch(() => null))?.pkg ?? null
+  if (!(await host.surface().catch(() => null))) {
+    // Nothing draws here, so the native prompt is the confirmation: give it
+    // the dialog's question (environment names, what ships) to ask with.
+    if (typeof tool_use_id === 'string') {
+      if (nativeQuestions.size >= NATIVE_QUESTIONS_MAX) nativeQuestions.clear()
+      nativeQuestions.set(tool_use_id, `Production deploy. ${await deployQuestionOf(host, call, target, now)}\n\n${NATIVE_APPROVAL}`)
+    }
+    return next(e)
+  }
+
   const key = approvalKeyOf(target, call.environments)
   const approvedAt = key ? recentApprovals.get(key) : undefined
   if (key && approvedAt !== undefined) {
@@ -307,20 +358,7 @@ export async function confirmDeploy<E extends object, R>(
     recentApprovals.delete(key)
   }
 
-  const product = target?.split('.').slice(0, 2).join('.') ?? null
-  const known = product && product.includes('.') ? await environmentsOf(host, product) : []
-  const chosen = call.environments.length > 0 ? known.filter(env => call.environments.includes(env.id)) : known.length === 1 ? known : []
-  const unresolved = call.environments.filter(id => !known.some(env => env.id === id))
-  const shipping = call.verb === 'build' ? await shippingOf(host, call, now) : null
-  const prompt: DeployPrompt = {
-    target: target ?? 'the package of the current directory',
-    version: shipping ? buildLabelOf(call, shipping.branch) : (call.version ?? '(latest build)'),
-    environments: chosen,
-    unresolved,
-    ...(shipping ? { action: 'Build and deploy', notes: shipping.notes } : {}),
-  }
-
-  const question = questionOf(prompt)
+  const question = await deployQuestionOf(host, call, target, now)
   const stop = announceWaiting(host, `Waiting for you: ${question.split('\n')[0]}`)
   let answer: string
   try {

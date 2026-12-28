@@ -2,7 +2,7 @@ import { describe, expect, test, tier } from 'claude-code/testing'
 
 import { classicState } from '../hooks/mod/classic'
 import { cliGateClassic } from '../hooks/mod/cli-gate-classic'
-import { ABORT_REASON, approvalKeyOf, approvalNotes, approvedCalls, ASK_OPTIONS, buildLabelOf, confirmDeploy, deployCallOf, environmentsOf, forgetApprovals, questionOf, REAPPROVAL_WINDOW_MS, REMIND_MS, shippingOf } from '../hooks/mod/deploy-dialog'
+import { ABORT_REASON, approvalKeyOf, approvalNotes, approvedCalls, ASK_OPTIONS, buildLabelOf, confirmDeploy, deployCallOf, deployReasonOf, environmentsOf, forgetApprovals, nativeQuestions, questionOf, REAPPROVAL_WINDOW_MS, REMIND_MS, shippingOf } from '../hooks/mod/deploy-dialog'
 import { fakeHost, type Run } from './fixtures/fake-host'
 
 tier('user')
@@ -75,17 +75,41 @@ describe('deploy-dialog', () => {
     expect(questionOf({ target: 'x', version: '1.0.0', unresolved: [], environments: [{ id: 'p', displayName: 'Live', production: true, status: 'UPDATING' }] })).toBe('Deploy x 1.0.0 to Live (production, UPDATING)?')
   })
 
-  test('calls without --confirm-production, plans, and surfaceless sessions pass straight through', async () => {
+  test('calls without --confirm-production and plans pass straight through', async () => {
     forgetApprovals()
     for (const command of ['alis build acme.sm.hello.v1 --json', 'alis deploy acme.sm.hello.v1 -e prod1 --plan-only --confirm-production', 'alis deploy acme.sm.hello.v1 -e prod1 --json']) {
       const host = fakeHost({ answer: answerEnvs })
       expect(await confirmDeploy(host, envelope(command), async () => ({ result: 'ran' }))).toEqual({ result: 'ran' })
       expect(host.asks).toEqual([])
     }
-    const headless = fakeHost({ answer: answerEnvs })
+  })
+
+  test('where nothing draws, the native prompt asks with the question the dialog would have asked', async () => {
+    forgetApprovals()
+    nativeQuestions.clear()
+    classicState.permissionMode = 'auto'
+    const headless = fakeHost({ answer: answerGit({ head: 'master', tip: TIP, onRemote: true }) })
     headless.drawn = null
-    expect(await confirmDeploy(headless, envelope(PROD), async () => ({ result: 'ran' }))).toEqual({ result: 'ran' })
-    expect(headless.runs).toEqual([])
+    const call = { tool: 'Bash', tool_use_id: 'n1', command: BUILD.replace('--deploy -e prod1 --confirm-production', '--deploy=true --environment=prod1 --confirm-production=true') }
+    expect(await confirmDeploy(headless, call, async () => ({ result: 'ran' }))).toEqual({ result: 'ran' })
+    expect(headless.asks).toEqual([])
+    const asked = await cliGateClassic(headless, call, async () => ({}))
+    expect(asked).toMatchObject({ ask: expect.stringMatching(/^Production deploy\. Build and deploy acme\.sm\.hello\.v1 \(master @ 6a0705b75d\) to Production\?/) })
+    expect((asked as { ask: string }).ask).toContain('Allowing this command is the production approval.')
+    expect(nativeQuestions.size).toBe(0)
+
+    // With no question kept for the call, the gate still names what the command says.
+    expect(await cliGateClassic(headless, { ...call, tool_use_id: 'n2' }, async () => ({}))).toMatchObject({
+      ask: 'Production deploy: build and deploy acme.sm.hello.v1 (master @ 6a0705b75d) to environment prod1. Allowing this command is the production approval. The plugin never treats a session mode as consent.',
+    })
+  })
+
+  test('deployReasonOf reads the action, target, version and environments off the command', () => {
+    const reason = (command: string) => deployReasonOf(deployCallOf(command)!)
+    expect(reason('alis deploy acme.sm.hello.v1 --confirm-production --json')).toBe('Production deploy: deploy acme.sm.hello.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.')
+    expect(reason('alis release -e a,b --version 1.2.3 --confirm-production')).toContain('deploy the package of the current directory 1.2.3 to environments a and b.')
+    expect(reason('alis build acme.sm.hello.v1 --deploy -e prod --confirm-production')).toContain('build and deploy acme.sm.hello.v1 (latest pushed commit) to environment prod.')
+    expect(reason('alis build acme.sm.hello.v1 --deploy --commit abc1234 --confirm-production')).toContain('(commit abc1234)')
   })
 
   test('a confirmed production deploy asks, runs only on Approve, and the gate then allows that call once', async () => {

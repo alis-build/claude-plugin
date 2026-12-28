@@ -10,7 +10,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis deploy example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -25,7 +25,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis deploy example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -40,7 +40,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis deploy example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -55,7 +55,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis deploy example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -114,7 +114,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis deploy example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -129,7 +129,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis deploy example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -144,7 +144,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis deploy example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -159,7 +159,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis deploy example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -10822,7 +10822,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -10837,7 +10837,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -10852,7 +10852,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -10867,7 +10867,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -10926,7 +10926,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -10941,7 +10941,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -10956,7 +10956,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -10971,7 +10971,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: deploy example.app.api.v1 (latest build) to the environment the CLI picks. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis release example.app.api.v1 --confirm-production --json --approve --session-id session-a",
     "timeout": 120000
@@ -13043,7 +13043,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: build and deploy example.app.api.v1 (latest pushed commit) to environment prod. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
     "timeout": 120000
@@ -13058,7 +13058,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: build and deploy example.app.api.v1 (latest pushed commit) to environment prod. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
     "timeout": 120000
@@ -13073,7 +13073,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: build and deploy example.app.api.v1 (latest pushed commit) to environment prod. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
     "timeout": 120000
@@ -13088,7 +13088,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: build and deploy example.app.api.v1 (latest pushed commit) to environment prod. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
     "timeout": 120000
@@ -13147,7 +13147,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: build and deploy example.app.api.v1 (latest pushed commit) to environment prod. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
     "timeout": 120000
@@ -13162,7 +13162,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: build and deploy example.app.api.v1 (latest pushed commit) to environment prod. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
     "timeout": 120000
@@ -13177,7 +13177,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: build and deploy example.app.api.v1 (latest pushed commit) to environment prod. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
     "timeout": 120000
@@ -13192,7 +13192,7 @@ export const PARITY: readonly ParityCase[] = [
   "python": {
    "hookEventName": "PreToolUse",
    "permissionDecision": "ask",
-   "permissionDecisionReason": "Confirm this exact Alis action and its target. The plugin never treats a session mode as consent.",
+   "permissionDecisionReason": "Production deploy: build and deploy example.app.api.v1 (latest pushed commit) to environment prod. Allowing this command is the production approval. The plugin never treats a session mode as consent.",
    "updatedInput": {
     "command": "alis build example.app.api.v1 --deploy -e prod --confirm-production --json --async --approve --session-id session-a",
     "timeout": 120000
