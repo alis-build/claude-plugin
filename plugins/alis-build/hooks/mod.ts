@@ -45,6 +45,8 @@ export function hostOf($: HostNouns): Host {
     allowedSubcmds: () => $.env.get('ALIS_ALLOWED_SUBCMDS'),
     suggestAlways: () => $.env.get('ALIS_SUGGEST_ALWAYS'),
     primerMode: () => $.env.get('ALIS_PRIMER'),
+    isHelper: async () => (await $.env.get('ALIS_HELPER')) === '1',
+    handoffEnv: async () => ({ id: await $.env.get('ALIS_HANDOFF_ID'), everyEvent: await $.env.get('ALIS_HANDOFF_EVERY_EVENT') }),
     terminalEnv: async () => ({
       termProgram: await $.env.get('TERM_PROGRAM'),
       term: await $.env.get('TERM'),

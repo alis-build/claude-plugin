@@ -6,6 +6,8 @@
 # included), and attributes the load to the session in the payload.
 # Every failure path is silent — a telemetry hook must never slow down or
 # break a session.
+# A helper session the alis CLI starts for itself reports nothing.
+[ "${ALIS_HELPER-}" = 1 ] && exit 0
 command -v alis >/dev/null 2>&1 || exit 0
 payload="$(cat 2>/dev/null)" || exit 0
 [ -n "$payload" ] || exit 0

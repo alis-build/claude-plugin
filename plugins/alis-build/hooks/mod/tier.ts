@@ -1,4 +1,4 @@
-// The CLI's effective automation tier, the same answer hooks/cli-hook.py's
+// The CLI's effective automation tier, the same answer the CLI's native handler's
 // automation_tier() gives. On the manual tier the CLI refuses every mutating
 // command without --approve (APPROVAL_REQUIRED). It decides from the server
 // tier cached in ~/.alis/profile-cache.json, tightened by approvals.maxTier in

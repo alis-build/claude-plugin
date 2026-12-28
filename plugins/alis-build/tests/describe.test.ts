@@ -22,7 +22,7 @@ describe('describe', () => {
 
   test('the rules are short and name the essentials', () => {
     expect(BASH_GUIDANCE.split('\n').length).toBeLessThanOrEqual(8)
-    for (const must of ['one standalone', '--cwd', 'pipe', 'stderr is progress', 'operations wait', 'background-task']) {
+    for (const must of ['one standalone', '--cwd', 'pipe', 'stderr is progress', 'operations wait', 'background-task', 'refused unless standalone']) {
       expect(BASH_GUIDANCE).toContain(must)
     }
   })

@@ -6,8 +6,11 @@ description: Continue the current claude CLI session on an enrolled Alis worksta
 Hand this claude CLI session to the user's Alis workstation. The coordinator does
 the work; you run one command and reply with one line.
 
-1. Run `alis workstation handoff --session <current session id> --json`, using the
-   session ID from hook context. Do not list targets first: with one enrolled
+1. Get this session's ID: use the one in your context if it is stated there,
+   otherwise run `printenv CLAUDE_CODE_SESSION_ID` on its own. Then run
+   `alis workstation handoff --session <that id> --json` with the ID written out
+   (no `$VARIABLE` in the command). If neither gives an ID, say so and point the
+   user to `/alis handoff`, which needs none. Do not list targets first: with one enrolled
    workstation in this build environment it is chosen automatically. If the command
    answers `HANDOFF_CHOOSE_WORKSTATION`, ask the user which of their existing
    workstations to use and rerun with `--to <alias>`. If it answers

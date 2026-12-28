@@ -2,28 +2,25 @@
 name: discover
 description: >-
   Find and load the right Alis Build skill from the registry. Use when the
-  task is platform-shaped: creating or changing a product, service, code block, or
-  build environment; editing .proto contracts or running Define; Spanner schemas or
-  protobundles; Pub/Sub event handlers; Terraform under a service's infra/;
-  generated packages failing to resolve; playground tests; migrating legacy
-  proto imports; ADK agents; sharing or publishing an HTML page, report,
-  dashboard, deck or file as a link (Alis artifacts). Also on explicit asks:
-  "find a skill for …", "is there a skill for …", "alis, …", "hey alis". NOT a
-  trigger: merely being inside an alis.build workspace, Makefiles and local
-  dev tooling, generic Go/JS bugs or test authoring, git operations, reading
-  logs, or when a loaded Alis skill already covers the task. Probes the local
-  catalogue first (instant), loads the chosen skill, which then owns execution.
+  task is platform-shaped and how to do it is not already known: creating a
+  product, service, code block or build environment; designing .proto
+  contracts; Spanner schemas or protobundles; Pub/Sub event handlers;
+  Terraform under a service's infra/; generated packages failing to resolve;
+  playground tests; migrating legacy proto imports; ADK agents; publishing a
+  page or file as a link (Alis artifacts). Probes the local catalogue first
+  (instant), loads the chosen skill, which then owns execution.
 when_to_use: >-
-  Trigger on "alis", "hey alis", "ask alis to", "find a skill for"; on any
-  Alis Build platform question; and on platform nouns — deploy, ship, protobuf,
-  proto, Define, service, product, code block, build environment, Spanner, protobundle,
-  Pub/Sub, Terraform, infra, playground, packages, DBD, ADK, artifact,
-  "share this page", "publish this html", "send them a link". NOT on generic
-  coding (Makefiles, ordinary bugs, tests, git, log reading) even inside an
-  alis.build workspace, and not when a loaded Alis skill already covers the
-  task.
+  Trigger on "alis, …", "hey alis", "ask alis to", "find a skill for", "is
+  there a skill for". NOT on a direct Define, Build, Deploy or packages
+  command on a known target (run the CLI), generic coding (Makefiles, bugs,
+  tests, git, logs) even inside an alis.build workspace, or when a loaded
+  Alis skill already covers the task.
 allowed-tools:
-  - "Bash(alis skills *)"
+  - "Bash(alis skills suggest *)"
+  - "Bash(alis skills preview *)"
+  - "Bash(alis skills load *)"
+  - "Bash(alis skills search *)"
+  - "Bash(alis skills resource *)"
 ---
 
 # Discover — find and load the right Alis Build skill

@@ -1,6 +1,6 @@
 import { describe, expect, test, tier } from 'claude-code/testing'
 
-import { approvedCalls } from '../hooks/mod/deploy-dialog'
+import { approvalNotes, approvedCalls, forgetApprovals, REMIND_MS } from '../hooks/mod/deploy-dialog'
 import { confirmGuarded, guardQuestionOf, isDestructive, REFUSE_REASON } from '../hooks/mod/guard-dialog'
 import { fakeHost } from './fixtures/fake-host'
 
@@ -40,6 +40,12 @@ describe('guard-dialog', () => {
       expect(host.asks).toHaveLength(1)
       expect(host.asks[0]?.question).toContain(words)
       expect(host.asks[0]?.question).toContain(command)
+      // The person is told it is waiting, and the reminder stops once they answer.
+      expect(host.notifications).toHaveLength(1)
+      expect(host.timers).toEqual([expect.objectContaining({ ms: REMIND_MS, cancelled: true })])
+      // The approval and its time travel to the model with the call.
+      expect(approvalNotes.get('t9')).toMatch(/^This alis command was approved by the person in the Alis dialog at \d\d:\d\d UTC\.$/)
+      approvalNotes.delete('t9')
       expect(approvedCalls.delete('t9')).toBe(true)
     }
   })
@@ -53,7 +59,8 @@ describe('guard-dialog', () => {
         called = true
         return { result: 'ran' }
       })
-      expect(outcome).toEqual({ deny: REFUSE_REASON })
+      expect(outcome).toEqual({ deny: expect.stringMatching(/ \(Refused at \d\d:\d\d UTC\.\)$/) })
+      expect((outcome as { deny: string }).deny.startsWith(REFUSE_REASON)).toBe(true)
       expect(called).toBe(false)
       expect(approvedCalls.has('t9')).toBe(false)
     }
@@ -69,6 +76,17 @@ describe('guard-dialog', () => {
     host.askAnswer = 'Abort'
     await confirmGuarded(host, envelope('alis deploy acme.sm.x.v1 -e prod --json --confirm-production'), ran)
     expect(host.asks[0]?.question).toStartWith('Deploy acme.sm.x.v1')
+
+    // A build that deploys to production is the same question, by its own name; a plan asks nothing.
+    forgetApprovals()
+    const build = fakeHost({ answer: () => ({ exitCode: 0, stdout: '{"environments":[]}', stderr: '' }) })
+    build.askAnswer = 'Abort'
+    expect(await confirmGuarded(build, envelope('alis build acme.sm.x.v1 --branch master --commit abc1234 --deploy -e prod --confirm-production --json --async'), ran)).toMatchObject({ deny: expect.stringContaining('Deploy aborted') })
+    expect(build.asks[0]?.options).toMatchObject({ header: 'Deploy' })
+    expect(build.asks[0]?.question).toStartWith("Build and deploy acme.sm.x.v1 (master @ abc1234) to prod (not in the product's environment list, may be production)?")
+    const plan = fakeHost()
+    expect(await confirmGuarded(plan, envelope('alis build acme.sm.x.v1 --deploy -e prod --plan-only --confirm-production'), ran)).toEqual({ result: 'ran' })
+    expect(plan.asks).toEqual([])
     expect(guardQuestionOf('x', true)).not.toBe(guardQuestionOf('x', false))
   })
 })

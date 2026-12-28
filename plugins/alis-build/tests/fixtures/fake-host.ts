@@ -150,6 +150,8 @@ export function fakeHost(overrides: Partial<Pick<FakeHost, 'env' | 'session' | '
     },
     suggestAlways: async () => host.env['ALIS_SUGGEST_ALWAYS'],
     primerMode: async () => host.env['ALIS_PRIMER'],
+    isHelper: async () => host.env['ALIS_HELPER'] === '1',
+    handoffEnv: async () => ({ id: host.env['ALIS_HANDOFF_ID'], everyEvent: host.env['ALIS_HANDOFF_EVERY_EVENT'] }),
     terminalEnv: async () => ({ termProgram: host.env['TERM_PROGRAM'], term: host.env['TERM'], kittyWindow: host.env['KITTY_WINDOW_ID'], tmux: host.env['TMUX'] }),
     readFile: async path => {
       const text = host.files[path]

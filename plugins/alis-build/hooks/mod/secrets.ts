@@ -1,4 +1,4 @@
-// Secret-looking values in tool calls (secrets-hook.py's job, and more).
+// Secret-looking values in tool calls (the native secrets handler's job, and more).
 //
 // A tool result is masked on its way into the conversation (session.append):
 // each value becomes [REDACTED:kind], its name kept, so the model never reads
@@ -11,8 +11,8 @@
 // CLI masks its own uploads since 1.146.1; this covers `cat .env`, printenv
 // and the like.
 //
-// The pattern table is the one in hooks/secrets-hook.py, in the same order;
-// tests/secrets.test.ts and tests/test_behavior.py share their samples.
+// The pattern table is the one in the CLI's native secrets handler (internal/pluginhooks/secrets.go), in the same order;
+// tests/secrets.test.ts and the repository's tests/test_behavior.py share their samples.
 import type { SecretsMemo } from '../../types'
 import type { Host } from './host'
 

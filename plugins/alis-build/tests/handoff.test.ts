@@ -1,7 +1,7 @@
 import { describe, expect, test, tier } from 'claude-code/testing'
 
 import { passClassic } from '../hooks/mod/classic'
-import { HANDOFF_EVENTS, handoffHook, REASON } from '../hooks/mod/handoff'
+import { HANDOFF_EVENTS, handoffHook, QUIET_MS, REASON } from '../hooks/mod/handoff'
 import { fakeHost } from './fixtures/fake-host'
 
 tier('user')
@@ -66,6 +66,52 @@ describe('handoff', () => {
     await handoffHook(host, 'PostToolUse', { session_id: 'abc', hook_event_name: 'PostToolUse' })
     await handoffHook(host, 'PostToolUse', { session_id: 'abc', hook_event_name: 'PostToolUse' })
     expect(host.statuses).toEqual(['handoff: session claimed', undefined])
+  })
+
+  test('the tool events of a running, unclaimed turn do not start the CLI; everything else does', async () => {
+    // The cases of tests/test_native_hooks.py test_tool_events_of_a_running_unclaimed_turn_do_not_start_the_cli.
+    const REG = '/h/.alis/handoff-sessions/abc.json'
+    const running = (state = 'running', extra: object = {}) => {
+      const host = fakeHost()
+      host.session = 'abc'
+      host.files[REG] = JSON.stringify({ session: 'abc', state, ...extra })
+      host.stats[REG] = { kind: 'file', size: 1, mtimeMs: Date.now() }
+      return host
+    }
+    const post = { session_id: 'abc', hook_event_name: 'PostToolUse', tool_response: { stdout: 'x' } }
+    const quiet = running()
+    expect(await handoffHook(quiet, 'PostToolUse', post)).toEqual({})
+    expect(await handoffHook(quiet, 'PreToolUse', { tool: 'Bash', tool_use_id: 't', command: 'ls' })).toEqual({})
+    expect(quiet.runs).toEqual([])
+    // Every other lifecycle event is relayed, and so is a tool event of a session nothing has recorded.
+    for (const event of ['UserPromptSubmit', 'Stop', 'PermissionRequest', 'Notification', 'SessionStart', 'SessionEnd', 'StopFailure']) {
+      await handoffHook(quiet, event, { session_id: 'abc', hook_event_name: event })
+    }
+    expect(quiet.runs).toHaveLength(7)
+    const unknown = fakeHost()
+    await handoffHook(unknown, 'PostToolUse', post)
+    expect(unknown.runs).toHaveLength(1)
+
+    const relayed: [string, (host: ReturnType<typeof running>) => void][] = [
+      ['a waiting session', host => (host.files[REG] = '{"state":"waiting"}')],
+      ['an ended session', host => (host.files[REG] = '{"state":"running","ended":true}')],
+      ['an old registration', host => (host.stats[REG] = { kind: 'file', size: 1, mtimeMs: Date.now() - QUIET_MS - 1 })],
+      ['an unreadable registration', host => (host.files[REG] = 'not json')],
+      ['a session a handoff started', host => (host.env['ALIS_HANDOFF_ID'] = 'h1')],
+      ['ALIS_HANDOFF_EVERY_EVENT=1', host => (host.env['ALIS_HANDOFF_EVERY_EVENT'] = '1')],
+      ['a claim', host => host.present.add(CLAIM)],
+    ]
+    for (const [name, change] of relayed) {
+      const host = running()
+      change(host)
+      await handoffHook(host, 'PostToolUse', post)
+      expect([name, host.runs.length]).toEqual([name, 1])
+    }
+    // A claimed session whose coordinator fails is still fenced, whatever its registration says.
+    const claimed = running()
+    claimed.present.add(CLAIM)
+    claimed.answer = oldCli
+    expect((await handoffHook(claimed, 'PreToolUse', { tool: 'Bash', tool_use_id: 't', command: 'ls' })).deny).toBe(REASON)
   })
 
   test('passClassic relays the nine lifecycle events and merges the answer over the chain beneath', async () => {

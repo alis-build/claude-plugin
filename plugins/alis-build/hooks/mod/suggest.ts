@@ -22,6 +22,8 @@ export async function suggestSkills(
   next: (e: PromptSubmitInput) => Promise<PromptSubmitResult>,
 ): Promise<PromptSubmitResult> {
   try {
+    // A helper session the alis CLI starts for itself gets no hint, and its prompt goes nowhere.
+    if (await host.isHelper()) return next(e)
     const mode = await host.suggestAlways()
     if (mode !== '1') {
       if (mode) return next(e)

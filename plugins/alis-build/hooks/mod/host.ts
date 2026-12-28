@@ -28,6 +28,10 @@ export type Host = {
   terminalEnv: () => Promise<{ termProgram?: string; term?: string; kittyWindow?: string; tmux?: string }>
   /** ALIS_PRIMER (full | digest | off), or undefined. */
   primerMode: () => Promise<string | undefined>
+  /** Whether this is a helper session the alis CLI started for itself (ALIS_HELPER=1): no context, hints or lifecycle relay. */
+  isHelper: () => Promise<boolean>
+  /** ALIS_HANDOFF_ID (a session a handoff started) and ALIS_HANDOFF_EVERY_EVENT, as set. */
+  handoffEnv: () => Promise<{ id?: string; everyEvent?: string }>
   /** Reads a text file; rejects when missing. */
   readFile: (path: string) => Promise<string>
   /** Whether a path exists; never rejects. */

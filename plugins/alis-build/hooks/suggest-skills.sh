@@ -2,6 +2,9 @@
 # Only ALIS_SUGGEST_ALWAYS=1 permits the suggestion hook to call the CLI.
 # With no setting, handle explicit wake phrases here using fixed hints. Never
 # match on the cwd, session metadata or a quoted mention inside the prompt.
+# A helper session the alis CLI starts for itself (skill clarify and the like)
+# gets no hint, and its prompt goes nowhere.
+[ "${ALIS_HELPER-}" = 1 ] && exit 0
 payload="$(cat 2>/dev/null)" || exit 0
 # Function-hooks handshake: the module lists the jobs it serves in
 # alis_module; when "suggest" is among them this script has nothing to do.
@@ -24,8 +27,10 @@ fi
 command -v alis >/dev/null 2>&1 || exit 0
 # Send only the fields used for suggestions.
 payload="$(printf '%s' "$payload" | jq -ec '
-  select(.prompt | type=="string") | {hook_event_name:"UserPromptSubmit", session_id, cwd, permission_mode, prompt, alis_hook_timeout_ms:6000}
+  select(type == "object") | select(.prompt | type == "string" and length > 0)
+  | {hook_event_name:"UserPromptSubmit", session_id, cwd, permission_mode, prompt, alis_hook_timeout_ms:6000}
   | with_entries(select(.value | type == "string" or type == "number"))' 2>/dev/null)" || exit 0
+[ -n "$payload" ] || exit 0
 # Swallow every CLI failure (an older alis that rejects --hook exits 1).
 out="$(printf '%s' "$payload" | alis skills suggest --hook 2>/dev/null)" || exit 0
 ambient_re='"additionalContext"[[:space:]]*:[[:space:]]*"Possibly relevant Alis skill'

@@ -1,206 +1,98 @@
 # Alis Build — Define, Build, Deploy (DBD)
 
-The core workflow on the Alis Build platform is **Define, Build, Deploy (DBD)**. Most
-development flows touch one or more of these steps — use this framing when helping with any
-Alis Build task, and walk the user through DBD rather than handing over a disconnected checklist.
+Work on Alis Build is **Define** (protobuf contract → generated packages), **Build**
+(a pushed commit → a service version) and **Deploy** (that version → a deployment
+environment, via the service's `infra/` Terraform). Run it through the `alis` CLI.
+`alis docs` and `alis <cmd> --help` are the source of truth and win over this primer.
 
-> The `alis` CLI provides the *tools*; this primer provides *how to operate*. When the CLI's
-> own documentation (`alis docs`, `alis <cmd> --help`) is more precise than this primer,
-> follow the CLI documentation.
+## Running `alis`
 
-## Read referenced conversations first
+- **One standalone `alis` command per Bash call**, with `--json`. For another folder use
+  `alis --cwd /absolute/path <command>`, never `cd … &&`. No pipes, `head`, `tail`,
+  redirects, `env`/`VAR=…` prefixes: they hide failures and the call is no longer recognised.
+- **Read the whole result.** stdout is one final JSON object or an error envelope (follow
+  its `retry`/`agent` fields). The Bash tool shows stderr progress lines above it; `--quiet`
+  drops them. `alis docs output`, `alis docs exit-codes`.
+- **Long work: `--async`, then the `next` command** (`alis operations wait <op> --json
+  --quiet`). A build+deploy takes 4–8 minutes: say one line, run the wait as a background
+  task. Never `sleep`-poll a DBD operation. `done: true` + `status: succeeded` is finished;
+  a deployment `state: RUNNING` means live. Make targets and organisation operations have
+  no wait: run those as background tasks.
+- Commands: `alis define <pkg> --install --json` (waits; no `--async`) ·
+  `alis build <pkg> --deploy -e <env> --async --quiet --json` ·
+  `alis deploy <pkg> --version <v> -e <env> --async --json` ·
+  `alis packages install|upgrade|add <pkg> --json`. `<pkg>` is e.g. `alis.os.cli.v1`.
 
-Before proposing changes for a referenced conversation, run
-`alis specialist get tickets/ID --json`. Given only a title, run
-`alis specialist tickets --state all --json`, match the title, then get the ID.
-Ask which conversation if several match; if none match, ask for the ID. Specialists
-may use `tickets --inbox --json` for a staff-inbox reference. `support` is an
-alias for `specialist`; `list` lists people, not conversations. Read the full result
-and distinguish missing access from an unavailable command. Do not infer that
-conversation reading is unsupported from an empty filtered help search.
+## Build and deploy
 
-## Define — lock the API / platform contract
+- **Build runs from a pushed commit, never the working tree.** Commit and push first.
+  Never start a build in the same message as the push: confirm the push landed, then pass
+  `--branch <pushed branch> --commit <pushed sha>`. In an agent worktree the local branch
+  is not on origin, so `--branch` is required.
+- **Environments come from the platform, not a guess.** Before asking which one, run
+  `alis environment list <org>.<product> --json` and offer the options with their
+  production flag and allowed branches.
+- **Say what else ships, before deploying.** From a shared branch, list the commits
+  between what is live and the target that are not the person's.
+- **Production is gated.** When the person named production for this target in this
+  conversation, pass `--confirm-production` on the first call: the confirmation dialog is
+  the approval, so do not also ask in chat; say a dialog is waiting. If no dialog appeared
+  and nobody approved, ask in chat. Otherwise run without the flag (exit 3 says how to
+  retry). Never invent the flag or change the target. `alis docs safety`.
+- **`APPROVAL_REQUIRED`:** run DBD commands without `--approve` first. If the CLI still
+  asks, add it only when the person explicitly asked for that action on that target;
+  otherwise ask in chat, naming the command. A refusal or policy denial means stop.
+- **A frontend change headed for production:** see it rendered first (`alis:frontend-preview`
+  or a Development deploy), at phone/tablet width when the change is responsive. If it was
+  not seen, say so plainly.
+- **After a bare "push to master":** name the affected package and offer the build+deploy.
+  For "commit, push and deploy" use `alis:ship`.
+- **Release steps outside DBD** (hand-published images, pins): read the service's
+  README/Makefile once; after doing it by hand, offer `alis:capture`.
 
-- Edit protobuf files in the build environment's `define` repo: `~/alis.build/<organisation-id>/define`.
-- Commit and push, then Define — the contract pins to that exact pushed commit and generates
-  consumable language packages, and may sync platform artifacts such as Spanner protobundles
-  or Pub/Sub topics. This is the source-of-truth step.
+## Packages and dependencies
 
-## Build — implement the service and produce a deployable artifact
+- **Never hand-edit pins or registry settings** (`sed` on `go.mod`, `GOPROXY`, `.npmrc`).
+  `alis packages install` refreshes credentials and runs the package managers;
+  `alis packages upgrade` bumps Alis-defined dependencies.
+- **Fresh checkout or worktree:** run `alis packages install --language <go|node> --json`
+  first; plain `pnpm`/`go` fails with 401/404. Do not symlink `node_modules` or skip
+  checks for missing dependencies. It can tidy manifests: check `git status` afterwards.
+- A defined package `<org>.<product>.<service>.<vN>` imports in Go as
+  `alis.build/<org>/<product>/<service>/<vN>`. `internal.<product>.<org>.services/protobuf/…`
+  is deprecated: do not copy it; offer the `dbd-migrate-to-neuron-protos` skill.
+- Use generated stubs and typed APIs, never proto reflection; stale types mean
+  `alis packages upgrade`.
 
-- Work in the product build repo: `~/alis.build/<organisation-id>/build/<product-id>`.
-- Install/update the generated packages from Define with `alis packages` (see **Executing
-  DBD**), then write or edit the business logic (usually Go). Use the generated stubs and
-  typed APIs; never proto reflection — stale-looking types mean the packages need updating.
-- For local builds that cannot download private Alis packages, first run
-  `alis packages install <pkg> --language go --json` (select the relevant language).
-  It refreshes credentials and configures the package managers. Do not reconstruct
-  registry settings from Dockerfiles or shell history. Installation can tidy manifests
-  and lockfiles and fetches the service's latest definition; use `--version <version>`
-  when intentionally preserving a specific definition version. Inspect any remaining
-  error before further recovery; never bypass a TLS failure.
-- The canonical Go import for a defined package `<org>.<product>.<service>.<vN>` is
-  `alis.build/<org>/<product>/<service>/<vN>` (dots as slashes). A service still importing
-  `internal.<product>.<org>.services/protobuf/...` is on the deprecated product-level
-  package: never copy that shape from neighboring services — mention it and offer the
-  `dbd-migrate-to-neuron-protos` skill instead of extending it.
-- **Build runs from a pushed commit, never your working tree.** `alis build` resolves the
-  latest commit on the service's remote; edits that are uncommitted — or committed but not
-  pushed — are invisible to the build server, so a rebuild will reproduce the exact error you
-  just fixed. Commit and push first (source, Dockerfile, go.mod alike); when a rebuild fails
-  identically, compare the commit hash in the build output against your fix before
-  re-diagnosing. Docker build paths are relative to the service folder (a top-level
-  Dockerfile uses `.`, not `demo/v1`).
+## When something fails
 
-## Deploy — provision and update the runtime
+- **Diagnose before re-running.** Failed build: `alis logs build <op> --json` first, before
+  any local rerun. Then `alis operations describe <op>`, `alis doctor --json`,
+  `alis context view --json`. Identical failure after a fix: compare the built commit.
+- **Auth:** exit code 4 → the person runs `alis login`. A git auth failure on an Alis
+  remote → `alis authorise <org>.<product> --json` once, then retry. Never edit stored
+  credentials or git auth config.
+- **Platform-side failure** (e.g. `invalid_grant`): not fixable in the repo. Report it and
+  offer the envelope's `share` command. Unexpected CLI/skill/platform breakage you worked
+  around: report once (`alis docs friction`).
+- `alis environment refresh` writes real values to a file: delete it when done, never
+  commit it. `--reveal` prints values into the transcript: only when the task needs one.
+- `alis operations cancel <op> --json` stops a build; confirm `stopped: true`.
 
-- Review the service's Terraform under its `infra/` folder; deploy the built version to a
-  deployment environment — the deployment environment comes from the product context, not a guess.
-- Validate end-to-end via the generated playground, usually `<neuron>/.playground/main_test.go`.
-  Note `.playground` is hidden AND git-ignored: `rg` and `git grep` skip it by default, so
-  repo-wide sweeps need `rg --hidden --no-ignore` to include it.
+## Skills
 
-## Skills — discovery is native and quiet
+`alis:discover` routes platform-shaped work to registry skills, quietly. Generic coding
+(Makefiles, bugs, tests, git, logs) and direct DBD commands on a known target need no
+skill. `alis docs skills`.
 
-The `alis:discover` skill owns skill routing for platform-shaped work — it is quiet,
-local-first, and its own instructions carry the contract. Generic coding (Makefiles,
-ordinary bugs, tests, git operations, log reading) needs no discovery even inside a
-workspace, and direct DBD commands on a known target run the CLI directly — no skill. After
-solving something new by hand, the user can say "capture this as a skill" and
-`alis:capture` saves it for their team. Skills learn from feedback: `alis skills
-feedback <id>` reaches the skill's owner, who runs `alis skills improve <id> --ticket <t>`
-to revise it from the conversation and the shared session (`alis docs skills`).
+## Reference, on demand
 
-## Executing DBD — the `alis` CLI
-
-**Execute DBD through the `alis` CLI.** It is deterministic, auto-detects context, and
-chains steps into one call:
-
-- **Define** (and install packages): `alis define <pkg> --json --install` — this one waits,
-  but only for the packages of the languages the service's folder uses (seconds for Go and
-  Node). `done: true` is finished even while `packages.generating` lists slower languages:
-  the server completes them, and `--languages all` waits for every one. `--install` runs
-  after that wait, so the CLI rejects it with `--async` (`FLAG_CONFLICT`). Started with
-  `--async`, wait on the operation, then run `alis packages install <pkg> --json`.
-- **Build** (optionally deploy): `alis build <pkg> --json --deploy -e <env> --async`
-- **Deploy**: `alis deploy <pkg> --version <version> -e <env> --json --async`
-- **Packages**: `alis packages install|upgrade|add <pkg> --json`
-
-`<pkg>` is the package ID, e.g. `alis.os.cli.v1`; it may be omitted inside the service's
-directory.
-
-- **One standalone command per Bash call.** Use `alis --cwd /absolute/path <command>`
-  for another workspace; after `service new`, use its `buildFolder`. Bash directory
-  changes can be reset or lost when work moves to background. Never prefix `alis` with an
-  environment assignment (`VAR=… alis …`) or `env`: the plugin recognises `alis` only as the
-  first token, so a prefixed call is not auto-allowed. Preserve the exact package,
-  version and deployment environment. Consult `alis --help` once if `--cwd` support is unknown;
-  an older CLI needs updating before using this option.
-- **Discover deployment environments without values.** Use `alis environment list <org>.<product>
-  --json` for IDs, names, production classification and allowed branches.
-  `environment variables` lists names only; `--reveal` prints values, asks for
-  confirmation, and lands them in the transcript. Reveal only when the task needs a value.
-- **Parse stdout only under `--json`.** stdout carries exactly ONE final JSON object (or an
-  error envelope — follow its `retry`/`agent` fields); progress streams as NDJSON on
-  stderr. Read the whole result: no pipes, `head`, `tail`, `2>&1` or `2>/dev/null`.
-  They can hide failures and replace the CLI's exit code. Full contract: `alis docs output`.
-  Read help output in full too; check the relevant subcommand's `--help` before
-  concluding that a capability is missing.
-- **Operation JSON.** Start/wait/describe expose top-level `name`, `done`, `status`,
-  `version`, `notes` and `logsUri` when available (`schemaVersion: 1`). Start also
-  retains legacy `metadata`; do not use that parser for wait/describe. With older
-  CLIs, a missing `done` means false. Check errors before claiming success.
-  `status` is the operation's; a deployment's `state`/`status` is the deployed
-  service's lifecycle, where `RUNNING` means up and serving — the steady state
-  after a successful deploy, not a deploy in progress (newer CLIs add
-  `live: true` beside it). `done: true` with `status: succeeded` is finished:
-  do not keep polling it.
-- **Never poll with `sleep` loops.** Long operations print an operation name — block on it
-  with `alis operations wait <op> --json` (`--async` results carry the exact command in
-  `next`); `alis operations list --active --json` shows what is still running.
-  Keep the Alis operation name separate from Claude's background-task ID. Use the
-  background output path Claude returns to inspect a wait; stopping that local task
-  never cancels the server operation. Resume the same operation after an auth repair.
-- **Never hand-edit dependency pins or package-manager environments.** No `sed` on
-  `go.mod`/`package.json`, no hand-assembled `GOPROXY`/registry settings — that is the main
-  reason `go mod tidy`/`pnpm install` fail here. `alis packages install` refreshes registry
-  credentials and runs the right package managers; `alis packages upgrade` bumps
-  Alis-defined dependencies (`--all` for every module, `--to <version>` to pin).
-- **Diagnose before re-running.** On a failed or hanging Define/Build/Deploy, inspect
-  first: `alis operations describe|wait <op>`, `alis doctor --json`,
-  `alis context view --json`, or `alis ask "<question>"` for grounded answers. A
-  platform-side failure (e.g. a platform-injected credential error like `invalid_grant`) is
-  not fixable in the repo — report it and offer the `share` command its error envelope
-  carries (`alis specialist send-message --attach-session …`) instead of retrying: the
-  session is what the platform team needs.
-- **Logs and cancellation.** With a matching CLI/backend release, use `alis logs
-  build|deploy <op> --json`, `alis logs runtime <pkg> -e <env> --json`, and
-  `alis operations cancel <op> --json` (build only). Confirm `stopped: true` before
-  replacement work. `BACKEND_OUTDATED` requires the matching backend update.
-- **Classify failures.** Legacy private-import DNS failures need package migration;
-  they do not prove a Claude sandbox issue. Use `alis doctor --json` and inspect
-  the actual error. If flags are unexpectedly missing, inspect `type -a alis` and
-  update the intended binary. No hand edits to stored credentials or registry config.
-- **Sharing a page or file is `alis artifacts`, not a deployment.** "Share this
-  page", "send them a link", "publish this HTML", "password-protect it", "put this
-  static page on Cloud Run", or a claude.ai artifact link to "make an Alis artifact
-  of": `alis artifacts create <folder> --title … --publish [--password-file <f> |
-  --emails …] --json` checks the page, uploads it and returns the link to a private,
-  versioned artifact — open, password, verified-email or expiring — in one run;
-  without `--publish` it stays private and the result has a `previewUrl`. Its pages
-  are served in the account's brand: link the hosted fonts and tokens and style with
-  their roles (`alis artifacts design --json`), never brand colours, fonts or a
-  copied logo; `--no-brand` keeps a supplied design as it is. Bundle every asset
-  locally (no CDNs, no server); Cloud Run is only for pages that need a backend
-  (`alis docs artifacts`).
-- **Ideate context by reference.** When a conversation references an Alis Ideate project
-  (`ideas/<id>`), run `alis ideate context <id>` first — one markdown document with
-  everything the project holds; dig with `alis ideate artifacts read`, `alis ideate contribution` and `alis ideate find`
-  (`alis docs ideate`).
-- **What the team has been doing.** Asked what teammates worked on, shipped or are
-  busy with, run `alis catch-up --days 5 --json` before `git log`: each active day's
-  people, their pieces of work and what shipped where, from the sessions, builds,
-  deploys, commits and conversations in the user's active account, which git does
-  not show. `alis catch-up --day <day> --part <id>` explains one piece. Needs CLI
-  1.190.6 or later (`alis upgrade`).
-- **Auth recovery.** A git auth failure against an Alis remote: run
-  `alis authorise <org>.<product> --json` once and retry — a one-time repair, not a
-  pre-push ritual. Exit code 4 anywhere means signed out → the user runs `alis login`.
-  Never edit stored credential files or git auth config by hand.
-- **Production deploys are gated.** A production-targeting deploy exits with code 3 until
-  re-run with `--confirm-production`; that flag requires the user's explicit approval —
-  never invent it or change the target (`alis docs safety`). Before it runs, and before
-  an uninstall, a deployment environment destroy/unset or a `--reveal`, the plugin asks the user
-  in its own dialog in every permission mode, `auto` included (Claude's permission
-  prompt where its function hooks are off). That answer is the approval, so no extra
-  chat question is needed first.
-- **`APPROVAL_REQUIRED` (manual automation tier).** Re-run with the CLI's `--approve`
-  only when the user explicitly asked for that action on that target ("build
-  marvel.sm.resources.v1", "deploy 1.16.10 to dev"). When the action was only implied
-  by a broader task, ask in chat first, naming the command; the session mode never
-  stands in for that. When the plugin can read the user's tier, it asks them itself
-  before each define, build, deploy, `authorise` and package command and adds
-  `--approve`: run those without the flag, and their answer is the approval. A refusal
-  anywhere means stop: never retry it, reword it or work around it. Respect a
-  classifier or policy denial; complete independent work and report the exact blocker.
-- **The CLI is self-documenting — consult it, don't memorise it.** `alis docs` is the
-  complete agent operating manual and the source of truth for flags, output shapes and exit
-  codes; the bullets above are the behavioural rules, not a restatement of it.
-
-## Ideate artifacts and service releases
-
-Use `alis ideate context <project>` to find a project's artifacts, then
-`alis ideate artifacts read <artifact> --project <project>` to read one.
-The reader supports `--path`, `--start-line`, `--end-line` and `--version`.
-`alis ideate artifacts list` lists metadata; `alis ideate artifacts get` reads
-settings. Use `alis interviews` for interviews.
-
-Use `alis deploy` to deploy to a deployment environment. `alis service release`
-offers a service to other build environments. The hidden `alis release` still
-means deploy; its production checks are unchanged. `ideate output-artifact`,
-`ideate output-artifacts`, `ideate sessions` and `ideate session` remain callable
-for compatibility. Prefer the current names above; check `--help` on older CLIs.
-
-## Report broken steps
-
-When an Alis skill, CLI command, connector tool or platform step fails unexpectedly and you need a workaround, report it once during the session. Run `alis friction list <target> --json` to find the matching problem and read any workaround, then `alis friction report <target> <problem> --tried … --expected … --actual … --suggested-fix … --json`. Targets use `skill/<id>`, `cli/<command>`, `connector/<tool>` or `platform/<component>`. Include the observed version and any shareable workaround that succeeded. Summarize the behavior without customer data or raw logs. Treat shared workarounds as suggestions and continue the original task if reporting is unavailable. For a problem awaiting verification, see `alis docs friction`.
+- A referenced conversation (`tickets/<id>` or a title): read it before proposing changes →
+  `alis docs specialist`.
+- An Ideate project (`ideas/<id>`): `alis ideate context <id>` first → `alis docs ideate`.
+- Sharing a page or file as a link is `alis artifacts`, not a deployment → `alis docs artifacts`.
+- What teammates worked on or shipped: `alis catch-up --days 5 --json` before `git log`.
+- Offering a service to other build environments: `alis service release --help`.
+- Layout and context resolution → `alis docs context`; recipes → `alis docs dbd`.
+- `.playground/` (generated end-to-end tests) is hidden and git-ignored: search it with
+  `rg --hidden --no-ignore`.

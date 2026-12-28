@@ -1,7 +1,7 @@
 // The permission gate for `alis …` Bash commands: a pure port of decide()
-// in hooks/cli-hook.py. Same tables, same order of checks, same answers;
+// in the CLI's native handler (internal/pluginhooks in cli/v1/tui). Same tables, same order of checks, same answers;
 // the adapter in cli-gate-classic.ts is the only place that touches `$`.
-import { literalArgv, shellJoin } from './shell'
+import { alisCalls, literalArgv, shellJoin } from './shell'
 
 export const GUIDANCE =
   'Run one standalone alis command and read its complete JSON result. ' +
@@ -11,14 +11,17 @@ export const GUIDANCE =
 
 const GLOBALS = new Set(['--cwd', '--session-id', '--client-plugin', '--client-call'])
 const BOOLS = new Set(['--json', '--verbose', '--quiet', '--approve', '--confirm-production', '--yes', '--reveal', '--help', '-h'])
-const READ_TOP = new Set(['docs', 'doctor', 'whoami', 'version', 'ask', 'presence', 'credits', 'catch-up'])
+const READ_TOP = new Set(['docs', 'doctor', 'whoami', 'version', 'ask', 'presence', 'credits', 'brief', 'catch-up'])
 const READ_PATHS = new Set(
   [
     ['context', 'view'], ['context', 'session'], ['accounts', 'list'], ['org', 'list'], ['org', 'view'],
     ['product', 'view'], ['environment', 'list'],
+    // Names only: values are masked unless --reveal, which is guarded below.
+    ['environment', 'variables'], ['environment', 'vars'],
     ['operations', 'list'], ['operations', 'describe'], ['operations', 'wait'], ['operations', 'watch'],
     ['logs', 'build'], ['logs', 'deploy'], ['logs', 'runtime'],
-    ['skills', 'suggest'], ['skills', 'search'], ['skills', 'list'], ['skills', 'load'],
+    ['skills', 'suggest'], ['skills', 'search'], ['skills', 'list'], ['skills', 'load'], ['skills', 'preview'],
+    ['friction', 'list'],
     ['blocks', 'list'], ['blocks', 'versions'],
     ['specialist', 'list'], ['specialist', 'read'], ['specialist', 'describe'],
     ['ideate', 'context'], ['ideate', 'specs'], ['ideate', 'spec'],
@@ -32,6 +35,7 @@ const READ_NESTED = new Set([
   'ideate artifacts read', 'ideate artifacts list', 'ideate artifacts get',
   'artifacts versions get', 'artifacts versions list', 'artifacts versions preview',
   'artifacts shares get', 'artifacts shares list', 'artifacts pdf status',
+  'org setup check', 'org setup view', 'org setup wait', 'org setup list',
 ])
 // An artifact created or uploaded without --publish is private: no link serves
 // it and nobody outside its project sees it. Those two run like a workflow
@@ -51,7 +55,9 @@ const GUARD_FLAGS = new Set(['--confirm-production', '--approve', '--yes'])
 const CONSENT_FLAGS = new Set(['--approve', '--yes'])
 const HELP_FLAGS = new Set(['--help', '-h'])
 const BARE_FLAGS = new Set(['--help', '-h', '--version', '-v'])
-const ALIS_LINE = /(?:^|[;&|\n])\s*alis\s/
+const PLAN_VERBS = new Set(['deploy', 'release', 'build'])
+const PREVIEW_VALUE_FLAGS = new Set(['--port', '--url'])
+const HTML_FILE = /\.html?$/i
 const SESSION_ID = /^[A-Za-z0-9_-]{1,128}$/
 
 export const PLAN_DENY = 'This Alis action changes state. Finish the plan and obtain execution approval first.'
@@ -60,6 +66,10 @@ export const SECRET_REASON =
   'This Alis command prints or writes secret values, which land in the session transcript. Confirm the exact command and deployment environment.'
 export const ALLOW_REASON = 'Alis structured CLI workflow; CLI automation and production gates remain in force.'
 export const BARE_REASON = 'Alis CLI help or version output; nothing executes.'
+export const STANDALONE_DENY =
+  'This alis command needs the person to confirm it (it targets production, prints or writes secret values, cannot be undone, or carries an approval flag), ' +
+  'and it is wrapped in other shell syntax, so the confirmation cannot name exactly what runs. ' +
+  'Run it again as one standalone alis command: alis --cwd /absolute/path <command> instead of cd &&, with no pipes, redirects, variable prefixes or wrappers.'
 export const MANUAL_REASON =
   'Your Alis automation tier is manual, so the CLI needs approval for this action. ' +
   'Confirm this exact Alis action and its target; the plugin adds --approve.'
@@ -145,10 +155,20 @@ export function decide(input: GateInput): GateDecision {
   if (!isRecord(toolInput)) return { matched: false }
   const command = toolInput['command'] ?? ''
   if ((input.toolName ?? 'Bash') !== 'Bash' || typeof command !== 'string') return { matched: false }
-  if (!ALIS_LINE.test(command)) return { matched: false }
+  // Only a command that runs alis is the gate's business; text that merely
+  // mentions it (a grep pattern, a heredoc of documentation) is not.
+  const calls = alisCalls(command)
+  if (calls.length === 0) return { matched: false }
 
   const argv = literalArgv(command)
-  if (!argv) return { matched: true, additionalContext: GUIDANCE }
+  if (!argv) {
+    // Wrapped in other shell syntax, so nothing here is allowed. A guarded
+    // command is refused outright: guidance alone would let it run with no
+    // confirmation naming it. Help and docs need no reminder.
+    if (calls.some(call => inspect(call).guarded)) return { matched: true, decision: 'deny', reason: STANDALONE_DENY }
+    if (calls.every(isHelpOrDocs)) return { matched: true }
+    return { matched: true, additionalContext: GUIDANCE }
+  }
   const path = commandPath(argv)
   if (path.length === 0) {
     // Bare `alis --help` / `alis -v`: no verb, nothing executes.
@@ -160,42 +180,11 @@ export function decide(input: GateInput): GateDecision {
   }
   const top = path[0] as string
   const allowed = (input.allowedSubcmds ?? '').split(/\s+/).filter(Boolean)
-  const ticketRead = top === 'specialist' && ['get', 'tickets', 'conversations'].includes(path[1] ?? '')
-  let end = 1
-  for (; end < argv.length; end++) {
-    const arg = argv[end] as string
-    // A ticket flag that takes a value can consume a literal "--".
-    if (ticketRead && (GLOBALS.has(arg) || ['--last', '--download', '--state', '--portal'].includes(arg))) {
-      end++
-      continue
-    }
-    if (arg === '--') break
-  }
-  const options = argv.slice(1, end)
-  const flags = new Set(options.filter(a => a.startsWith('-')).map(a => a.split('=')[0] as string))
+  const { end, options, flags, ticketRead, guarded, secrets, helpRequested } = inspect(argv)
   const hasAny = (set: Set<string>) => [...flags].some(f => set.has(f))
-
-  let guarded = hasAny(GUARD_FLAGS)
-  guarded ||= top === 'blocks' && options.includes('uninstall')
-  guarded ||= top === 'environment' && (options.includes('destroy') || options.includes('unset'))
-  // `variables|vars` and `refresh` print secret values on CLIs before 1.146.1
-  // and behind --reveal from then on; the gate cannot see the version, so the
-  // bare command asks too.
-  let secrets = top === 'environment' && (flags.has('--reveal') || ['variables', 'vars', 'refresh'].some(v => options.includes(v)))
-  guarded ||= secrets
-  // Help never executes: cobra prints usage and exits before any verb runs, so
-  // `alis environment variables --help` and `alis blocks uninstall x --help` are
-  // read-only. A help token swallowed as the value of a preceding value-taking
-  // flag (`--name --help`) is not a help request.
-  const helpRequested = options.some((token, i) => {
-    if (!HELP_FLAGS.has(token)) return false
-    const before = i > 0 ? (options[i - 1] as string) : ''
-    return !(before.startsWith('-') && !before.includes('=') && !BOOLS.has(before))
-  })
-  if (helpRequested) guarded = secrets = false
   const handoffRead = HANDOFF_READ.has(commandPath(argv, 3).join(' '))
   // Reading a ticket with --download also writes attachments to disk.
-  const readOnly = (ticketRead && !flags.has('--download')) || READ_TOP.has(top) || READ_PATHS.has(path.join(' ')) || READ_NESTED.has(commandPath(argv, 3).join(' ')) || handoffRead || helpRequested
+  const readOnly = (ticketRead && !flags.has('--download')) || READ_TOP.has(top) || READ_PATHS.has(path.join(' ')) || READ_NESTED.has(commandPath(argv, 3).join(' ')) || handoffRead || helpRequested || previewRead(top, options, flags)
   const privateArtifact = !flags.has('--publish') && (PRIVATE_ARTIFACT.has(path.join(' ')) || PRIVATE_ARTIFACT.has(commandPath(argv, 3).join(' ')))
 
   const result: GateDecision & { matched: true } = { matched: true }
@@ -246,6 +235,84 @@ export function decide(input: GateInput): GateDecision {
   const updated = { ...toolInput, command: shellJoin(argv) }
   if (updated['command'] !== command) result.updatedInput = updated
   return result
+}
+
+type Inspection = {
+  /** Where the options end: argv.length, or the index of a literal `--`. */
+  end: number
+  options: string[]
+  flags: Set<string>
+  ticketRead: boolean
+  guarded: boolean
+  secrets: boolean
+  helpRequested: boolean
+}
+
+/** What an `alis …` argv asks for, as far as the gate's guards go. */
+function inspect(argv: readonly string[]): Inspection {
+  const path = commandPath(argv)
+  const top = path[0] ?? ''
+  const ticketRead = top === 'specialist' && ['get', 'tickets', 'conversations'].includes(path[1] ?? '')
+  let end = 1
+  for (; end < argv.length; end++) {
+    const arg = argv[end] as string
+    // A ticket flag that takes a value can consume a literal "--".
+    if (ticketRead && (GLOBALS.has(arg) || ['--last', '--download', '--state', '--portal'].includes(arg))) {
+      end++
+      continue
+    }
+    if (arg === '--') break
+  }
+  const options = argv.slice(1, end)
+  const flags = new Set(options.filter(a => a.startsWith('-')).map(a => a.split('=')[0] as string))
+  const hasAny = (set: Set<string>) => [...flags].some(f => set.has(f))
+
+  // A plan applies nothing, so --confirm-production on one confirms nothing.
+  const planOnly = PLAN_VERBS.has(top) && flags.has('--plan-only')
+  let guarded = planOnly ? hasAny(CONSENT_FLAGS) : hasAny(GUARD_FLAGS)
+  guarded ||= top === 'blocks' && options.includes('uninstall')
+  guarded ||= top === 'environment' && (options.includes('destroy') || options.includes('unset'))
+  // `variables|vars` list names and mask every value; --reveal prints the
+  // values and `refresh` writes them to a file, so those two ask. (CLIs
+  // before 1.146.1 printed values without --reveal; this plugin needs a CLI
+  // with `alis hooks`, which is far past that.)
+  let secrets = top === 'environment' && (flags.has('--reveal') || options.includes('refresh'))
+  guarded ||= secrets
+  // Help never executes: cobra prints usage and exits before any verb runs, so
+  // `alis environment variables --help` and `alis blocks uninstall x --help` are
+  // read-only. A help token swallowed as the value of a preceding value-taking
+  // flag (`--name --help`) is not a help request.
+  const helpRequested = options.some((token, i) => {
+    if (!HELP_FLAGS.has(token)) return false
+    const before = i > 0 ? (options[i - 1] as string) : ''
+    return !(before.startsWith('-') && !before.includes('=') && !BOOLS.has(before))
+  })
+  if (helpRequested) guarded = secrets = false
+  return { end, options, flags, ticketRead, guarded, secrets, helpRequested }
+}
+
+/** Help, version or docs output: nothing runs, so a wrapped one needs no reminder. */
+function isHelpOrDocs(argv: readonly string[]): boolean {
+  const path = commandPath(argv)
+  if (path.length === 0) return argv.slice(1).some(a => BARE_FLAGS.has(a))
+  return path[0] === 'docs' || inspect(argv).helpRequested
+}
+
+/**
+ * `alis preview` for a service only says where its frontend answers. For an
+ * HTML file or with --static it serves a page, which is not a read.
+ */
+function previewRead(top: string, options: readonly string[], flags: Set<string>): boolean {
+  if (top !== 'preview' || flags.has('--static')) return false
+  for (let i = 0; i < options.length; i++) {
+    const token = options[i] as string
+    if (PREVIEW_VALUE_FLAGS.has(token)) {
+      i++
+      continue
+    }
+    if (!token.startsWith('-') && HTML_FILE.test(token)) return false
+  }
+  return true
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
